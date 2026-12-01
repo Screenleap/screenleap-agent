@@ -6,10 +6,11 @@ fix the page, press Done, and the agent carries on.**
 Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP).
 Nothing to install on the phone or laptop that opens the link.
 
-**[Watch the 50-second demo](demo.mp4):** Claude Code hits a one-time code, sends a link, the code is typed on a
-phone, Done is pressed, and the agent carries on.
-<!-- TODO before launch: re-record on production once it's deployed (this take runs on stage and shows a "Staging" label),
-and upload it through GitHub's editor so it plays inline. -->
+[![Claude Code hits a sign-in code, sends a link, the code is typed on a phone, Done is pressed, and the agent carries on](preview.gif)](demo.mp4)
+
+**[Watch the 36-second demo](demo.mp4)** from a real run: Claude Code hits a sign-in code, sends a link, the code is
+typed on a phone, Done is pressed, and the agent carries on.
+<!-- Before launch: re-take on production after the deploy (research/20261201_demo_v2/notes.md); this take is on stage. -->
 
 ## Install (one command)
 
