@@ -6,8 +6,10 @@ fix the page, press Done, and the agent carries on.**
 Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP).
 Nothing to install on the phone or laptop that opens the link.
 
-<!-- TODO(prep 8): demo video under 60 seconds: agent stuck at a sign-in, link arrives on a phone, person fixes it,
-presses Done, agent carries on. -->
+**[Watch the 50-second demo](demo.mp4):** Claude Code hits a one-time code, sends a link, the code is typed on a
+phone, Done is pressed, and the agent carries on.
+<!-- TODO before launch: re-record on production once it's deployed (this take runs on stage and shows a "Staging" label),
+and upload it through GitHub's editor so it plays inline. -->
 
 ## Install (one command)
 
@@ -65,10 +67,11 @@ limits match the code. -->
 
 ## What's open and what's closed
 
-- **Open source (Apache-2.0):** the agent skill and the npm installer, in this repo. Read exactly what your agent is
-  told to do and when.
+- **Open source (Apache-2.0):** the agent skill ([`skills/screenleap`](skills/screenleap)) and the npm installer
+  ([`npm`](npm)), in this repo. Read exactly what your agent is told to do and when.
 - **Closed, signed program:** the `screenleap` program that shares the browser. It uses Screenleap's screen-sharing
-  engine and sign-in code, built over 15 years of screen sharing.
+  engine and sign-in code, built over 15 years of screen sharing. On a Mac it's signed with Screenleap's Developer
+  ID, so macOS asks for Screen Recording on behalf of Screenleap, Inc.
 - **Paid service:** the relay that makes a link work from anywhere.
 
 ## How the link stays private
