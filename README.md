@@ -1,6 +1,6 @@
 # Screenleap for agents
 
-**Your agent got stuck at a sign-in or CAPTCHA while you were away. It sends you a link. You tap it on your phone,
+**Your agent got stuck at a sign-in or 2FA code while you were away. It sends you a link. You tap it on your phone,
 fix the page, press Done, and the agent carries on.**
 
 Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP).
@@ -14,12 +14,18 @@ and upload it through GitHub's editor so it plays inline. -->
 ## Install (one command)
 
 ```bash
-npm install -g screenleap && screenleap install-skill
+npx screenleap@latest setup
 ```
 
-The first part installs the `screenleap` program for macOS or Linux. The second adds the Screenleap skill to every
-agent it finds on this computer (Claude Code, Codex, OpenClaw), so they know when and how to ask you for help.
-Needs Node 16+ and Chrome or Chromium.
+This installs the `screenleap` command for macOS or Linux and adds the Screenleap skill to every agent it finds on
+this computer (Claude Code, Codex, OpenClaw), so they know when and how to ask you for help. Run it again to update,
+or `npx screenleap uninstall` to remove it. Needs Node 16+ and Chrome or Chromium.
+
+To open your agent's browser from your phone or anywhere else, sign in once:
+
+```bash
+screenleap login
+```
 
 ## Start in 2 minutes
 
@@ -27,7 +33,7 @@ Needs Node 16+ and Chrome or Chromium.
 2. **Ask your agent to do something behind a sign-in**, such as "open my GitHub notifications and summarize them".
    When it hits the sign-in page, it runs:
    ```bash
-   screenleap share -remote-control -allow-hosts github.com -message "Sign in to GitHub, then press Done"
+   screenleap share -control -allow-hosts github.com -message "Sign in to GitHub, then press Done"
    ```
    and gives you a link.
 3. **Open the link.** You see the agent's browser and control it, like Screen Sharing. Sign in, then press **Done**.
@@ -36,8 +42,8 @@ Needs Node 16+ and Chrome or Chromium.
 Want to try it by hand first?
 
 ```bash
-screenleap browser -url https://github.com/login     # starts a Chrome the agent can drive
-screenleap share -remote-control -open               # opens the link right here
+screenleap connect -url https://github.com/login     # starts a Chrome the agent can drive
+screenleap share -control -open                      # opens the link right here
 screenleap wait                                      # prints done or failed when you press a button
 ```
 
@@ -46,24 +52,27 @@ screenleap wait                                      # prints done or failed whe
 **At your desk.** Your agents run their browsers headless, out of your way. When one needs you, a link opens on this
 computer. Fix the page, press Done, and go back to what you were doing. No hunting for which window is which agent's.
 
-**Away from your desk.** Your agent runs all night on a Mac mini or a server. It hits a CAPTCHA at 2 a.m. Instead of
-finding out in the morning that nothing happened, you get the link on your phone (Telegram, Slack, Discord, Teams, or
-any webhook), tap it, solve it, press Done. Herdr tells you your agent is blocked. Screenleap lets you unstick it from
+**Away from your desk.** Your agent runs all night on a Mac mini or a server. It hits a "verify it's you" page at 2 a.m.
+Instead of finding out in the morning that nothing happened, you get the link on your phone (Telegram, Slack, Discord,
+Teams, or any webhook), tap it, enter the code, press Done. Herdr tells you your agent is blocked. Screenleap lets you unstick it from
 anywhere.
 
 ## Price
 
 | | Free | From anywhere: $15 a month per machine |
 |---|---|---|
-| Link opens on this computer | ✓ | ✓ |
-| Link opens on your own network (home, office, Tailscale) | ✓ | ✓ |
-| Link opens anywhere, phone on cellular included | | ✓ |
+| Link opens on this computer | ✓ no account needed | ✓ |
+| Link opens on your own network (home, office, Tailscale) | ✓ free account, 40 min a day | ✓ no limit |
+| Link opens anywhere, phone on cellular included | | ✓ no limit |
 | Phone alert with the link (Telegram, Slack, Discord, Teams, webhook) | ✓ | ✓ |
 | Done and Can't do it for the agent | ✓ | ✓ |
 
-Free links never pass through Screenleap's servers. A link that works from anywhere is relayed through them, and that
-relay is what the plan pays for. <!-- TODO(prep 5): link to the checkout page. TODO(prep 4): confirm the free tier's
-limits match the code. -->
+Free links are served by the program itself, so the screen and your typing never pass through Screenleap's servers. A
+link that works from anywhere is relayed through them, and that relay is what the plan pays for.
+
+**[Get the link from anywhere for $15 a month](https://www.screenleap.com/upgrade/AGENTS).** One plan covers one
+machine. Cancel any time on your [Subscription page](https://www.screenleap.com/subscription/cancel). Then sign in on
+that machine with `screenleap login`.
 
 ## What's open and what's closed
 
@@ -84,7 +93,7 @@ limits match the code. -->
   addresses. Use Tailscale on shared Wi-Fi, since network links are plain HTTP.
 - **From anywhere,** the link opens only for you: signed in to your Screenleap account, or through a one-person link
   whose key sits after the `#`, which never reaches a server, a log, or a chat app's link preview, and which the page
-  removes from the address once read. The skill sends that link only in a private chat with you, never to a channel
+  removes from the address once read. The skill tells the agent to send that link only in a private chat with you, never to a channel
   or group.
 - **It ends.** A share ends when you press Done or Can't do it, when you've been gone 5 minutes, or at its time limit
   (15 minutes unless the agent sets longer). The link stops working then.
@@ -98,7 +107,7 @@ limits match the code. -->
 
 ## Questions
 
-Open an issue, or email agents@screenleap.com. <!-- TODO: confirm this address exists before launch. -->
+Open an issue, or email support@screenleap.com.
 
 License: the skill and installer are Apache-2.0 ([LICENSE](LICENSE)). The `screenleap` program is licensed under
 [Screenleap's terms](https://www.screenleap.com/terms).
