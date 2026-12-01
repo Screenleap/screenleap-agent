@@ -52,7 +52,7 @@ JSON fields: `viewerUrl`, `viewerUrls` (every network link), `viewerUrlWithToken
 Use the first that works:
 1. `SL_NOTIFY` is set (Telegram, Slack, Discord, Teams, or any webhook): the CLI posts the link when the share starts. `"notified"` in the JSON confirms it. Slack, Discord and Teams get `viewerUrl`; a one-person Telegram chat gets `viewerUrlWithToken`. Never pass a webhook with `-notify`; use the environment variable. Setup: ask the user, see [troubleshooting.md](troubleshooting.md).
 2. Your own messaging tool to the user: send `viewerUrlWithToken` only in a private chat with just that person; anywhere others read, send `viewerUrl`.
-3. Otherwise print the link in your reply and say it is waiting.
+3. Otherwise print the link in your reply and say it is waiting. A reply only the user reads, such as their own terminal or a one-person chat, gets `viewerUrlWithToken`, so they open it with no sign-in; a reply others read gets `viewerUrl`.
 
 Never post `viewerUrlWithToken` in a public place, channel, group, issue, or log: whoever holds it controls the signed-in browser until the share ends. Include what to do and when the link ends in your message.
 

@@ -1,0 +1,27 @@
+{
+  "name": "screenleap",
+  "version": "0.1.0",
+  "description": "When your AI agent gets stuck in its browser, it sends you a link. Open it on any phone or computer, fix the sign-in or CAPTCHA, press Done, and the agent carries on.",
+  "keywords": ["ai-agent", "claude-code", "codex", "openclaw", "browser", "captcha", "human-in-the-loop", "screen-sharing", "remote-control", "playwright"],
+  "homepage": "https://github.com/screenleap/screenleap-agent",
+  "license": "Apache-2.0",
+  "author": "Screenleap",
+  "bin": {
+    "screenleap": "bin/screenleap.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "optionalDependencies": {
+    "screenleap-darwin-arm64": "0.1.0",
+    "screenleap-darwin-x64": "0.1.0",
+    "screenleap-linux-x64": "0.1.0",
+    "screenleap-linux-arm64": "0.1.0"
+  }
+}
