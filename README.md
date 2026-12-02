@@ -22,7 +22,8 @@ This installs the `screenleap` command for macOS or Linux and adds the Screenlea
 this computer (Claude Code, Codex, OpenClaw), so they know when and how to ask you for help. Run it again to update,
 or `npx screenleap uninstall` to remove it. Needs Node 16+ and Chrome or Chromium.
 
-To open your agent's browser from your phone or anywhere else, sign in once:
+To open your agent's browser from your phone or anywhere else, get the [$15 plan](#price), then sign in once on this
+machine:
 
 ```bash
 screenleap login
@@ -58,12 +59,21 @@ Instead of finding out in the morning that nothing happened, you get the link on
 Teams, or any webhook), tap it, enter the code, press Done. Herdr tells you your agent is blocked. Screenleap lets you unstick it from
 anywhere.
 
+**The whole screen, when you want it.** `screenleap service install` keeps this machine's whole screen in your list on
+screenleap.com. Open it from your phone and use the Mac's real mouse and keyboard, even when no agent asked (on Linux
+you can watch it). Nothing is sent until someone opens it, and the Mac shows a notification when a session starts.
+Its link controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key:
+`-allow-apps` limits control to the apps you name, and running
+`screenleap service install` again replaces a link that got out. `screenleap list` shows every browser and share
+running on the machine, other agents' too, with their links.
+
 ## Price
 
 | | Free | From anywhere: $15 a month per machine |
 |---|---|---|
 | Link opens on this computer | ✓ no account needed | ✓ |
 | Link opens anywhere, phone on cellular included | | ✓ no limit |
+| This machine's whole screen from anywhere (`screenleap service`) | | ✓ |
 | Phone alert with the link (Telegram, Slack, Discord, Teams, webhook) | ✓ | ✓ |
 | Done and Can't do it for the agent | ✓ | ✓ |
 
