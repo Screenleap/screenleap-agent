@@ -6,9 +6,9 @@ fix the page, press Done, and the agent carries on.**
 Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP).
 Nothing to install on the phone or laptop that opens the link.
 
-[![Claude Code hits a sign-in code, sends a link, the code is typed on a phone, Done is pressed, and the agent carries on](preview.gif)](demo.mp4)
+[![Claude Code hits a sign-in code, sends a link, the code is typed on a phone, Done is pressed, and the agent carries on](preview.gif)](https://screenleap.github.io/screenleap-agent/demo.mp4)
 
-**[Watch the 36-second demo](demo.mp4)** from a real run: Claude Code hits a sign-in code, sends a link, the code is
+**[Watch the 36-second demo](https://screenleap.github.io/screenleap-agent/demo.mp4)** from a real run: Claude Code hits a sign-in code, sends a link, the code is
 typed on a phone, Done is pressed, and the agent carries on.
 <!-- Before launch: re-take on production after the deploy (research/20261201_demo_v2/notes.md); this take is on stage. -->
 
@@ -44,7 +44,7 @@ Want to try it by hand first?
 
 ```bash
 screenleap connect -url https://github.com/login     # starts a Chrome the agent can drive
-screenleap share -control -open                      # opens the link right here
+screenleap share -control                            # opens the link right here
 screenleap wait                                      # prints done or failed when you press a button
 ```
 
@@ -63,7 +63,6 @@ anywhere.
 | | Free | From anywhere: $15 a month per machine |
 |---|---|---|
 | Link opens on this computer | ✓ no account needed | ✓ |
-| Link opens on your own network (home, office, Tailscale) | ✓ free account, 40 min a day | ✓ no limit |
 | Link opens anywhere, phone on cellular included | | ✓ no limit |
 | Phone alert with the link (Telegram, Slack, Discord, Teams, webhook) | ✓ | ✓ |
 | Done and Can't do it for the agent | ✓ | ✓ |
@@ -89,9 +88,8 @@ that machine with `screenleap login`.
 - **Only the pages you name.** `-allow-hosts github.com` shares only GitHub pages. On any other page the person sees
   "This page isn't part of the share", and their clicks and typing are dropped. The shared tab can't open another
   site until the share ends.
-- **On this computer or your network,** the link carries a random secret, is served by the program itself, and the
-  screen and your typing never leave your machine or network. Network links refuse requests from public internet
-  addresses. Use Tailscale on shared Wi-Fi, since network links are plain HTTP.
+- **On this computer,** the link carries a random secret, is served by the program itself on 127.0.0.1, and the
+  screen and your typing never leave your machine.
 - **From anywhere,** the link opens only for you: signed in to your Screenleap account, or through a one-person link
   whose key sits after the `#`, which never reaches a server, a log, or a chat app's link preview, and which the page
   removes from the address once read. The skill tells the agent to send that link only in a private chat with you, never to a channel
