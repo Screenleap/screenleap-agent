@@ -32,6 +32,7 @@ Each command exits 0 when it worked, and `wait` only for `done`. Exit code 2 mea
 - **`the screenleap process named "<name>" shares the screen and has no browser`.** That name runs `share screen`. Use another `-id` for the browser.
 - **`nothing is shared or viewed`.** `screenshot` works only while a share or view runs.
 - **`"service" is the screenleap service, which disconnect and stop leave running`.** The name `service` belongs to the user's `screenleap service`. Give your browser another `-id`. Never run `screenleap service uninstall` unless the user asks, since it ends their remote access to this computer.
+- **`screenleap list` shows `service` as `not listed on screenleap.com, see its log`.** The user's remote access to this computer isn't in the account's list, and `~/.config/screenleap/run/service.log` says why. Tell the user, and leave the service alone unless they ask.
 - **`a <kind> is already running at <link>`.** Another kind of share, or a view, is running. Run `screenleap stop`, then start the new one.
 - **`Share already running:`**, before the link. The same kind of share was running, so its options stay as they were, except `-label` and `-llm-session-id`. Run `screenleap stop` first to change the others.
 - **`the screenleap process named "<name>" has no browser, since screenleap view started it`.** If you started that view, run the `disconnect` command the message gives, then share again. Otherwise use another `-id` for the browser.
