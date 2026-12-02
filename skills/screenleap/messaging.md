@@ -14,7 +14,7 @@ The user does these steps in their app. Pick the app they read on their phone.
 4. **Test it.** With a browser running, start a watch-only share, ask the user whether the message arrived, then end it. If the first line prints nothing, ask the user to restart you so you see the new setting. The JSON shows `"notified"` with the app's name when the post went out.
    ```bash
    test -n "$SL_NOTIFY" && echo "messaging set"
-   screenleap share
+   screenleap share -json
    screenleap stop
    ```
 
@@ -37,7 +37,7 @@ https://www.screenleap.com/123456789
 From build-server. Ends in 15 minutes.
 ```
 
-The first line is the share's `-message`, or a plain request for help when it has none. A `network` share lists each of its links, and a `local` or `network` share says it opens only on that computer or its network. A share with no time limit leaves out "Ends in". The CLI turns off link previews and mentions, so the app doesn't fetch the link and the post can't ping the whole channel.
+The first line is the share's `-message`, or a plain request for help when it has none. A `local` share says it opens only on that computer. A share with no time limit leaves out "Ends in". The CLI turns off link previews and mentions, so the app doesn't fetch the link and the post can't ping the whole channel.
 
 ## When it goes wrong
 
