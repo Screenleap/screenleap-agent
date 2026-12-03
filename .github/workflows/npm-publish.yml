@@ -25,6 +25,7 @@ jobs:
       # npm's trusted publishing needs npm 11.5.1 or later, newer than Node 24 ships with.
       - run: npm install -g npm@latest
       - name: Publish the platform packages, then the launcher that depends on them
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
@@ -39,7 +40,8 @@ jobs:
             package=${tgz%-"$VERSION".tgz}
             if [ "$(npm view "$package@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
               echo "$package $VERSION is already on npm"
-            else
-              npm publish "./$tgz"
+            elif ! npm publish "./$tgz" 2>&1 | tee publish.log; then
+              grep -q "cannot publish over the previously published version" publish.log || exit 1
+              echo "$package $VERSION was already on npm"
             fi
           done
