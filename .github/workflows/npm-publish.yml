@@ -1,0 +1,45 @@
+# Publishes the screenleap packages that make npm-release built and attached to the draft release v<version>, through
+# npm's trusted publishing, so no npm sign-in is needed. make npm-release copies this file from the screenleap repo's
+# npm/npm-publish.yml, so change it there.
+name: Publish to npm
+run-name: Publish screenleap ${{ inputs.version }} to npm
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to publish, whose packages the draft release v<version> holds
+        required: true
+permissions:
+  # GitHub shows a draft release only to a token that can push.
+  contents: write
+  id-token: write
+concurrency: npm-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # npm's trusted publishing needs npm 11.5.1 or later, newer than Node 24 ships with.
+      - run: npm install -g npm@latest
+      - name: Publish the platform packages, then the launcher that depends on them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          # Provenance would say this workflow built the packages, but make npm-release built and signed them on a Mac.
+          NPM_CONFIG_PROVENANCE: "false"
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir dist
+          cd dist
+          launcher="screenleap-$VERSION.tgz"
+          test -f "$launcher"
+          for tgz in $(ls *.tgz | grep -vxF "$launcher") "$launcher"; do
+            package=${tgz%-"$VERSION".tgz}
+            if [ "$(npm view "$package@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+              echo "$package $VERSION is already on npm"
+            else
+              npm publish "./$tgz"
+            fi
+          done
