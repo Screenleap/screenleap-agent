@@ -15,7 +15,7 @@ ls "${XDG_CONFIG_HOME:-$HOME/.config}"/screenleap/login-*.json 2>/dev/null && ec
 test -n "$SL_EMAIL" && test -n "$SL_PASSWD" && echo "account in the environment"
 test -n "$SL_NOTIFY" && echo "messaging set"
 ```
-- **No CLI.** If `screenleap` isn't found, try `~/.local/bin/screenleap`. If that's missing too, stop and ask the user to run `npx screenleap@latest setup`, which installs it. It also needs Google Chrome or Chromium.
+- **No CLI.** If `screenleap` isn't found, try `~/.local/bin/screenleap`. If that's missing too, stop and ask the user to run `npx screenleap@latest setup`, which installs it. It also needs Google Chrome, Chromium, or Microsoft Edge.
 - **No account.** A person at this computer needs none, on a local link, the default. A person elsewhere, with `-remote`, needs a Screenleap account on a paid plan, such as Screenleap for Agents at $15 a month per machine (https://www.screenleap.com/upgrade/AGENTS), which has no daily limit. Ask the user to run `screenleap login` once in their own terminal. It saves a sign-in token, never the password, and a running browser uses it from its next share on. A service with no terminal can set `SL_EMAIL` and `SL_PASSWD` in its environment instead, read when `connect`, `view`, and `share screen` start, and when `share` starts a browser.
 - **Never handle the password.** Never ask for it in chat, put it on a command line, or run anything that prints it, such as `env`.
 - **Messaging is optional.** Set it up only when the person may be away from this screen (section 4).
@@ -60,7 +60,7 @@ screenleap connect -cdp http://127.0.0.1:<port>
 
 **Other ways to open a debugging port.**
 - **Puppeteer** already listens on one. Pass `browser.wsEndpoint()` to `-cdp`.
-- **Chrome by hand.** Chrome 136 and later ignore the port on the everyday profile, so always give a separate `--user-data-dir`. On Linux run `google-chrome`, and on Windows `"C:\Program Files\Google\Chrome\Application\chrome.exe"`, with the same two flags.
+- **Chrome by hand.** Chrome 136 and later ignore the port on the everyday profile, so always give a separate `--user-data-dir`. On Linux run `google-chrome`, and on Windows `"C:\Program Files\Google\Chrome\Application\chrome.exe"`, with the same two flags. Edge takes them too, as `"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"`, `microsoft-edge`, or `msedge.exe`.
   ```bash
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/.chrome-agent"
   curl -s http://127.0.0.1:9222/json/version     # prints webSocketDebuggerUrl when the port works
@@ -164,7 +164,7 @@ screenleap wait
 - **Write a message that stands alone.** In your own message, say what to do, give the link, and say when it ends. Name the site, such as "Sign in to GitHub", not just "help me". With `-notify`, `-message` is the post's first line, so write it the same way.
 - **Check that it went out.** The share's JSON shows `"notified":"slack"` or the like once the CLI posted. If `share` fails with `could not send the link to <app>, so the share ended`, reach the person another way, or fix the webhook ([messaging.md](messaging.md)).
 - **Remind or resend.** `viewers` in `screenleap status` rises above 0 once someone opens the link, though a link checker in an email or chat app counts too, and a local share's own tab counts from the start. If it stays at 0, remind them through your own tool. `-notify` posts once per share, so after `timeout` or `left`, start a new share to send a fresh link.
-- **A sleep keeps the link.** A `-remote` share or ask keeps its link while this computer sleeps or goes offline for up to a day, or 5 minutes on a plan with a daily limit. Past that, it moves to a new link, and `wait` keeps waiting. `-notify` posts the new link. If you sent the link yourself, check `viewerUrlWithToken` in `screenleap status` when you resume, and send the person the new one if it changed.
+- **A sleep keeps the link.** A `-remote` ask keeps its link while this computer sleeps, up to its `-timeout`. A `-remote` share keeps its link while this computer sleeps or goes offline for up to a day, or 5 minutes on a plan with a daily limit. Past that, it moves to a new link, and `wait` keeps waiting. `-notify` posts the new link. If you sent the link yourself, check `viewerUrlWithToken` in `screenleap status` when you resume, and send the person the new one if it changed.
 - **Close the loop.** After `wait` returns, tell the person how it went through the same tool, such as "Signed in, thanks." A webhook can't do this, since the CLI posts only when the share starts.
 
 ## 5. Share a whole display, a camera, or images

@@ -4,7 +4,7 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 
 ## Starting the browser
 
-- **`could not find Chrome`.** Install Google Chrome or Chromium, or set `SL_CHROME` to its path.
+- **`could not find Chrome or Edge`.** Install Google Chrome, Chromium, or Microsoft Edge, or set `SL_CHROME` to its path.
 - **`flag provided but not defined: -name`**, **`-remote-control`**, or **`-agent-session`**. They're now `-id`, `-control`, and `-llm-session-id`.
 - **`flag provided but not defined: -<name>`.** The command has no such option. Run the `-h` command the message gives. The account, servers, webhook, and Chrome path come from `SL_EMAIL`, `SL_PASSWD`, `SL_ENV`, `SL_NOTIFY`, and `SL_CHROME`.
 - **`a screenleap process named "<name>" is already running`.** Use it, end it first with `screenleap disconnect -id <id>` if you started it, or give the new one another `-id`. `share screen -force` also ends it, so use it only on a browser you started and no longer need.
@@ -79,4 +79,5 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 - **`-questions takes {"questions":[...]}`**, or **`each question needs its own text`**. Pass AskUserQuestion's JSON, with at least one question, each with its own text.
 - **`"<choice>" isn't one of the choices`**, **`answer every question`**, or **`"<question>" isn't one of the questions`**. `answer` takes only what the ask offers, with each question's full text as its key.
 - **`links that open from anywhere need a paid plan`**, on `ask -remote`. Ask without `-remote` if the user is at this computer, or tell them a remote ask needs a paid plan.
+- **`Screenleap's servers don't take remote asks yet`**, on `ask -remote`. Ask without `-remote` if the user is at this computer. Otherwise ask with `screenleap share -remote -control -message "<question>" -choice <a,b>`, which the person answers beside the live page.
 - **`give Screenleap the ask's pictures`**, on `ask -remote -image`. Screenleap's servers didn't take a picture, so the ask didn't start. Ask again once. If it fails again, ask without `-remote` if the user is at this computer, or tell the user, since an approval without its picture asks them to approve what they can't see.
