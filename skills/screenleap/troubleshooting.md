@@ -1,6 +1,6 @@
 # screenleap errors and fixes
 
-Each command exits 0 when it worked, and `wait` only for `done`. Exit code 2 means anything else, and standard error says why. Errors about messaging apps are in [messaging.md](messaging.md).
+Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that waits for the person, only for `done` and `answered`, so exit 2 after its result line is the person's answer, such as `reply`, not a failed start. Exit code 2 means anything else, and standard error says why. 130 or 143 means Ctrl-C or SIGTERM stopped the command, with nothing printed. Errors about messaging apps are in [messaging.md](messaging.md).
 
 ## Starting the browser
 
@@ -11,6 +11,8 @@ Each command exits 0 when it worked, and `wait` only for `done`. Exit code 2 mea
 - **`chrome quit while starting. Another Chrome may be using the profile folder <folder>`.** A Chrome from an earlier run still has the profile. Quit it, or use another `-id`, which has its own profile.
 - **`chrome quit while starting ... Chrome said: <its last lines>`.** Read what Chrome said. `Running as root without --no-sandbox is not supported` means run the agent as a normal user. In a container where that isn't possible, start Chrome yourself with `--no-sandbox`, a `--remote-debugging-port`, and a `--user-data-dir`, then attach with `screenleap connect -cdp`. `Missing X server or $DISPLAY` means the computer has no screen, so leave out `-headed`.
 - **`the browser stopped while starting`, `the screen share stopped while starting`, or `did not start within a minute`.** Read the lines it printed. The whole log is `~/.config/screenleap/run/<id>.log`.
+- **`macOS hasn't given this program the Screen Recording permission`** or **`the Accessibility permission, which control needs`**, in those lines. macOS has asked the user. Ask them to turn it on in System Settings, Privacy & Security, for the app that runs you, then share again. If it's already on, ask them to remove that entry with − and allow it again, since it belongs to an earlier copy of the program.
+- **`answer passkey requests: read the saved passkeys in <file>`.** The browser's passkey file is damaged. Show the user the error and ask before moving the file aside, since the browser then can't sign in to those sites with a passkey.
 - **A sign-in page says the browser isn't secure.** Some sites refuse browsers that programs drive. Try `-headed`, or attach to the agent's own Chrome with `-cdp`.
 
 ## The account
@@ -32,7 +34,9 @@ Each command exits 0 when it worked, and `wait` only for `done`. Exit code 2 mea
 - **`the screenleap process named "<name>" shares the screen and has no browser`.** That name runs `share screen`. Use another `-id` for the browser.
 - **`nothing is shared or viewed`.** `screenshot` works only while a share or view runs.
 - **`"service" is the screenleap service, which disconnect and stop leave running`.** The name `service` belongs to the user's `screenleap service`. Give your browser another `-id`. Never run `screenleap service uninstall` unless the user asks, since it ends their remote access to this computer.
-- **`screenleap list` shows `service` as `not listed on screenleap.com, see its log`.** The user's remote access to this computer isn't in the account's list, and `~/.config/screenleap/run/service.log` says why. Tell the user, and leave the service alone unless they ask.
+- **`screenleap list` shows `service` as `not listed on screenleap.com, see its log`, or `service install` says the screen isn't in the list yet.** The user's remote access to this computer isn't in the account's list, and `listError` in `screenleap status -id service` says why. When Screenleap's servers fail or can't be reached, the service tries again every minute on its own. Tell the user, and leave the service alone unless they ask.
+- **`screenleap list` shows `service` as `needs macOS Accessibility` or `Screen Recording`.** Opening the user's computer ends at once until they turn on `screenleap-service` for it in System Settings, Privacy & Security. If it's already on, it belongs to a build without Screenleap's signature, so they remove it with −, run `screenleap service install` again so macOS asks, and allow it. Tell the user, and leave the service alone unless they ask.
+- **`a share with other -choice, -approve, or -questions is already running`.** The running share asks something else, or asks where yours doesn't, or the other way round. Get its answer with `screenleap wait`, or end it with the `stop` command the message gives, then share again.
 - **`a <kind> is already running at <link>`.** Another kind of share, or a view, is running. Run `screenleap stop`, then start the new one.
 - **`Share already running:`**, before the link. The same kind of share was running, so its options stay as they were, except `-label` and `-llm-session-id`. Run `screenleap stop` first to change the others.
 - **`the screenleap process named "<name>" has no browser, since screenleap view started it`.** If you started that view, run the `disconnect` command the message gives, then share again. Otherwise use another `-id` for the browser.
@@ -40,22 +44,38 @@ Each command exits 0 when it worked, and `wait` only for `done`. Exit code 2 mea
 - **`flag provided but not defined: -open`.** Leave it out. A local link opens on this computer on its own, and a remote one never does.
 - **`-allow-hosts takes host names separated by commas, such as github.com,okta.com`**, or the same from `-until-host` or `-until-not-host`. Give host names only, with no `https://`, path, or port.
 - **`the page <address> already meets every -until option, so the share would end at once`.** If that page means the person is done, such as an account already signed in, skip the share. Otherwise add an option the page fails, such as `-until-not-url '/login'`.
-- **`the running screenleap process is older than this command, so it would ignore the -until options, ...`** or **`so it would share the page it was on instead of -url, ...`**. An older version of the browser is still running. If you started it, run the `disconnect` command it gives, then share again.
+- **`the running screenleap process is older than this command, so it would ignore the -until options, ...`**, **`so it would share the page it was on instead of -url, ...`**, or **`so it would show no -choice, -approve, or -questions, ...`**. An older version of the browser is still running. If you started it, run the `disconnect` command it gives, then share again.
 - **`"<word>" isn't a page address`.** `share` read the word as a page. Give a page such as `github.com/login`, or spell the kind of share: `screen`, `camera`, or `images`.
 - **`share takes one page address`** or **`give the page once, as a word or with -url`**. Give one page, either as a word or with `-url`.
 - **`<page> is outside -allow-hosts`.** Add the page's host to `-allow-hosts`, or open a page on a host it lists.
 - **`open <page>: <reason>`.** Chrome couldn't load the page, such as `net::ERR_NAME_NOT_RESOLVED` for a mistyped host. Check the address.
 - **The person sees the page but can't type.** Someone opened the link after them, which took control. Ask them to open the link again, which takes it back.
 - **The person sees "This link doesn't work anymore. Ask for a new one."** The `viewerUrlWithToken` is from a share that ended, or it was cut short when copied. Start a new share and send its `viewerUrlWithToken`.
+- **A page waits after asking for a passkey, or the person can't use their own passkey.** Their passkey signs in only on their own device, so ask them to pick the site's other way, such as a password and a code. In a browser joined with `-cdp`, the request waits for Chrome's own dialog, which the share never shows, so reload the page and use a browser `connect` starts for that site. In a browser `connect` started, a request made just as your automation disconnected can still wait, so reload the page.
 - **The person sees "This page isn't part of the share."** The page is on a site `-allow-hosts` leaves out. Go back to an allowed page, or start a new share that adds the site.
 - **The person is sent to Screenleap's sign-in page.** They opened `viewerUrl`, which needs them signed in as the account that started the share. They sign in, and the page returns to the share. To skip the sign-in, send `viewerUrlWithToken` instead, in a private chat with them.
 - **`Only the Screenleap account that started this share can view it`.** The person opened `viewerUrl` while signed in to Screenleap as someone else. Send them `viewerUrlWithToken` in a private chat, or they sign out and sign in as the share's account.
 - **Video or animation looks choppy.** Start the share with `-optimize video`.
+- **The person's link says the share ended, while `wait` still waits.** This computer slept or went offline for over a day, or 5 minutes on a plan with a daily limit, so Screenleap ended the share. The CLI starts a new one soon after it reconnects. Send the new `viewerUrlWithToken` from `screenleap status -id <id>`. With `-notify`, it's posted on its own.
 
 ## Waiting and viewing
 
 - **`nothing to wait for`.** No share is running, and the last start attempt cleared the one before. Start a share first.
-- **`it ended without Done: <result>`.** The person didn't press Done. `failed` means they pressed Can't do it, `left` that the person in control was gone 5 minutes, and `timeout` that time ran out.
+- **`it ended without Done: <result>`.** The person didn't press Done. `reply` means they wrote to you instead, such as why they can't, so read the next line, act on it, and share again if you still need them. `failed` means they pressed Can't do it, which shows with `-reply=false`, `left` that the person in control was gone 5 minutes, or a screen share's `-left-after`, and `timeout` that time ran out.
 - **`no-plan`.** The account can no longer share. The user checks their plan.
 - **`the person hasn't shared a tab, window, or screen yet`.** Wait for them with `screenleap screenshot -wait 2m`.
 - **`the share's -allow-hosts leaves out the page the browser shows now`.** `screenshot` shows only what viewers see. Go back to an allowed page.
+
+## Asking
+
+- **`nobody has answered the ask yet`.** `answer` found the ask still open. Wait with `screenleap wait -id <id> -json`, or check again later.
+- **An ask ended as `stopped` though nobody stopped it.** The session that asked ended, which ends its asks. Ask again, and wait for the answer in the same session.
+- **`no ask named "<id>" is open or ended in the last 7 days`.** Use the `id` that `ask -json` printed.
+- **`the ask named "<id>" is still open`.** Get its answer with `screenleap wait -id <id>`, end it with `screenleap stop -id <id>`, or leave `-id` out so the new ask gets its own name.
+- **`the screenleap process named "<name>" isn't an ask`**, or **`an ask runs in a process of its own`**. A browser, view, or screen share uses that name. Leave `-id` out, or give the ask another.
+- **`-choice and -approve add buttons to -message, so give them without -questions`.** A question's options are its buttons. Use `-message` with `-choice`, or put the choices in a question.
+- **`-reply=false hides the reply box, which a share that asks always shows`.** A reply alone answers an ask, so the box stays. Leave out `-reply=false`.
+- **`-questions takes {"questions":[...]}`**, or **`each question needs its own text`**. Pass AskUserQuestion's JSON, with at least one question, each with its own text.
+- **`"<choice>" isn't one of the choices`**, **`answer every question`**, or **`"<question>" isn't one of the questions`**. `answer` takes only what the ask offers, with each question's full text as its key.
+- **`links that open from anywhere need a paid plan`**, on `ask -remote`. Ask without `-remote` if the user is at this computer, or tell them a remote ask needs a paid plan.
+- **`give Screenleap the ask's pictures`**, on `ask -remote -image`. Screenleap's servers didn't take a picture, so the ask didn't start. Ask again once. If it fails again, ask without `-remote` if the user is at this computer, or tell the user, since an approval without its picture asks them to approve what they can't see.

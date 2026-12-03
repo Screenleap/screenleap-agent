@@ -34,6 +34,9 @@ function dataDir() {
   return path.join(base, "screenleap");
 }
 const programPath = () => path.join(dataDir(), "bin", "screenleap");
+// The copy `screenleap service install` runs the service from, as service.go's serviceProgramPath names it.
+const serviceProgramPath = () =>
+  path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "service", "screenleap-service");
 const linkDir = () => path.join(os.homedir(), ".local", "bin");
 
 function packagedBinary() {
@@ -161,6 +164,10 @@ function setup(argv) {
   console.log("Installing Screenleap for agents:");
   replaceFile(bin, programPath(), 0o755);
   console.log(`  program  ${programPath()}`);
+  if (fs.existsSync(serviceProgramPath())) {
+    replaceFile(bin, serviceProgramPath(), 0o755);
+    console.log(`  service  ${serviceProgramPath()}, which takes the update when it next starts, or now with: screenleap service install`);
+  }
 
   const link = linkCommand();
   if (link.made.length) console.log(`  command  ${path.join(link.dir, "screenleap")}`);
