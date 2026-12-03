@@ -61,22 +61,7 @@ screenleap login
 
 Each of these runs with no account. The link opens in a new tab here, and the command prints what you did, as your agent would see it. You don't have to sign in to anything. Look around, type if you like, then press **Done** or send a reply. A question has no Done: pick an answer and press **Answer**.
 
-**Your agent reached GitHub's sign-in page.** This starts a headless Chrome on that page and hands it to you:
-
-```bash
-screenleap share https://github.com/login -control -allow-hosts github.com -message "Sign in to GitHub, then press Done"
-```
-
-```console
-Started a browser named "default" for this share, at ws://127.0.0.1:54042/devtools/browser/… It keeps running until: screenleap disconnect -id default
-http://127.0.0.1:54045/?t=…
-Waiting for the share to end, which screenleap wait -id default also reports.
-done
-```
-
-It prints `done`, or `reply` and your words, such as "I don't have my phone for the code". Add `-until-url '^https://github\.com/?$'` and it ends by itself once you're signed in.
-
-**Your agent needs you to sign in to LinkedIn.** Same thing, another site:
+**Your agent needs you to sign in to LinkedIn.** This starts a headless Chrome on LinkedIn's sign-in page and hands it to you:
 
 ```bash
 screenleap share https://www.linkedin.com/login -control -allow-hosts linkedin.com -message "Sign in to LinkedIn, then press Done"
@@ -185,13 +170,6 @@ screenleap share https://github.com/login -remote -control -allow-hosts github.c
 screenleap wait
 ```
 
-```console
-Started a browser named "default" for this share, at ws://127.0.0.1:62242/devtools/browser/… It keeps running until: screenleap disconnect -id default
-https://www.screenleap.com/610064239
-https://www.screenleap.com/610064239#t=…
-The second link opens without a Screenleap sign-in. Send it only in a private chat with the person.
-```
-
 The first link opens only when you're signed in to Screenleap, so it's the one to use anywhere others might see it. Add `-json` to read the links, `viewerUrl` and `viewerUrlWithToken`, from a script.
 
 ### Answer your agent's questions on your phone
@@ -204,20 +182,10 @@ Most of the time the agent doesn't need the page, only a decision. `screenleap a
 screenleap ask -remote -notify -message "Which account should I use for GitHub?" -choice work,personal
 ```
 
-```console
-answered
-work
-```
-
 **Answer in your own words.** With no choices, you type your answer in the box and press **Send**:
 
 ```bash
 screenleap ask -remote -notify -message "What should I name the new repo?"
-```
-
-```console
-answered
-agent-tools
 ```
 
 **Approve what the agent is about to do.** Send a picture of it, such as a screenshot of the pull request. You pick **Approve** or **Reject**, then press the button under them, which takes the name of your pick:
@@ -226,23 +194,10 @@ agent-tools
 screenleap ask -remote -notify -message "Merge this pull request?" -image pr.png -approve
 ```
 
-```console
-answered
-Approve
-```
-
-If you type a note and press **Send** without picking, such as "Not yet, the tests are still running", it prints `answered` and your words, so the agent knows why.
-
 **Several questions at once.** Use the same `questions.json` as [above](#try-it-on-your-computer), in the shape of Claude Code's AskUserQuestion, and answer them all on one page:
 
 ```bash
 screenleap ask -remote -notify -message "Setting up Stripe for the new app" -questions questions.json
-```
-
-```console
-answered
-Which Stripe account should I use?: Test mode
-Which webhooks should I add?: checkout.session.completed, invoice.paid
 ```
 
 **Look at the live page before you answer.** Give the same choices to `share` instead, and you see the agent's browser beside the question, so you can check or fix the order first:
@@ -251,43 +206,24 @@ Which webhooks should I add?: checkout.session.completed, invoice.paid
 screenleap share -remote -notify -message "Is this the order to place?" -approve
 ```
 
-**From a script, add `-json`:**
+**From a script, add `-json`.** The answer comes back in `choice`, in `answers` keyed by question, or in `reply`:
 
 ```bash
 screenleap ask -remote -notify -message "Which account should I use for GitHub?" -choice work,personal -json
 ```
 
-```console
-{"result":"answered","choice":"work"}
-```
+A question stays open for a day, so you can answer it in the morning, but it closes if the agent that asked stops first.
 
-A reply comes back as `"reply"`, and several questions as `"answers"`, keyed by question. A question stays open for a day, so you can answer it in the morning, but it closes if the agent that asked stops first.
-
-**No chat app? Your agent sends the question itself.** Without `-notify`, a `-remote` ask prints its links and a name, and returns at once. The agent sends you the second link in its own private chat with you, then waits for your answer:
+**No chat app? Your agent sends the question itself.** Without `-notify`, a `-remote` ask prints its links and a name, such as `ask-3f9a2c`, and returns at once. The agent sends you the second link in its own private chat with you, then waits for your answer under that name:
 
 ```bash
 screenleap ask -remote -message "Which account should I use for GitHub?" -choice work,personal
 screenleap wait -id ask-3f9a2c
 ```
 
-```console
-https://www.screenleap.com/640468162
-https://www.screenleap.com/640468162#t=…
-The second link opens without a Screenleap sign-in. Send it only in a private chat with the person.
-Asked as ask-3f9a2c. Get the answer with: screenleap wait -id ask-3f9a2c
-answered
-work
-```
+Everything waiting for you also shows under Needs you on screenleap.com/browsers, oldest first.
 
 A `-remote` link keeps working while the agent's machine sleeps or drops offline for up to a day. If it can't, a fresh link replaces it, `-notify` posts it again, and the agent keeps waiting.
-
-## How people use it
-
-**At your desk.** Your agents run their browsers headless, out of your way. When one needs you, its link opens on this computer, so you never hunt for which window belongs to which agent. Sign in or type the code, press Done, and go back to what you were doing. `screenleap list` shows every agent's browser and share with its link, on this machine and, while you're signed in, on your other machines too.
-
-**Away from your desk.** Your agent runs all night on a Mac mini or a server. At 2 a.m. it hits a "verify it's you" page. Instead of finding out in the morning that nothing happened, you get the link on your phone (Telegram, Slack, Discord, Teams, or any webhook), tap it, enter the code, and press Done. Everything waiting for you also shows under Needs you on screenleap.com/browsers, oldest first.
-
-**A question instead of a page.** When the agent only needs a decision, it runs `screenleap ask`, and you pick a choice, approve a picture or draft, or answer several questions at once, with a note if you like. When you need to see the page to decide, such as "Is this the order to place?", it asks beside the live page, so you can check or fix it first.
 
 ## Why not Tailscale or Chrome Remote Desktop?
 
