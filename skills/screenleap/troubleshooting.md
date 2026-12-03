@@ -61,7 +61,8 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 ## Waiting and viewing
 
 - **`nothing to wait for`.** No share is running, and the last start attempt cleared the one before. Start a share first.
-- **`it ended without Done: <result>`.** The person didn't press Done. `reply` means they wrote to you instead, such as why they can't, so read the next line, act on it, and share again if you still need them. `failed` means they pressed Can't do it, which shows with `-reply=false`, `left` that the person in control was gone 5 minutes, or a screen share's `-left-after`, and `timeout` that time ran out.
+- **`it ended as reply: read the person's note before going on`.** The person wrote you a note with Done or Enter, such as what they did or why they can't. Read the line after `reply`, act on it, and share again if you still need them.
+- **`it ended without Done: <result>`.** The person didn't press Done. `failed` means they pressed Can't do it, which shows with `-reply=false`, `left` that the person in control was gone 5 minutes, or a screen share's `-left-after`, and `timeout` that time ran out.
 - **`no-plan`.** The account can no longer share. The user checks their plan.
 - **`the person hasn't shared a tab, window, or screen yet`.** Wait for them with `screenleap screenshot -wait 2m`.
 - **`the share's -allow-hosts leaves out the page the browser shows now`.** `screenshot` shows only what viewers see. Go back to an allowed page.
