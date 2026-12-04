@@ -30,16 +30,14 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 ## Sharing
 
 - **`nothing is connected or running`.** `disconnect` without `-id` found nothing to end, so nothing needs doing.
-- **`nothing named "<name>" is connected or running`.** Start one with `screenleap connect`, `screenleap share`, `screenleap view`, or `screenleap share screen`, with the same `-id`. `screenleap list` shows the names that are running.
+- **`nothing named "<name>" is connected or running`.** Start one with `screenleap connect`, `screenleap share`, `screenleap request-view`, `screenleap share screen`, or `screenleap view <computer>`, with the same `-id`. `screenleap list` shows the names that are running.
 - **`the screenleap process named "<name>" shares the screen and has no browser`.** That name runs `share screen`. Use another `-id` for the browser.
 - **`nothing is shared or viewed`.** `screenshot` works only while a share or view runs.
 - **`"service" is the screenleap service, which disconnect and stop leave running`.** The name `service` belongs to the user's `screenleap service`. Give your browser another `-id`. Never run `screenleap service uninstall` unless the user asks, since it ends their remote access to this computer.
 - **`screenleap list` shows `service` as `not listed on screenleap.com, see its log`, or `service install` says the screen isn't in the list yet.** The user's remote access to this computer isn't in the account's list, and `listError` in `screenleap status -id service` says why. When Screenleap's servers fail or can't be reached, the service tries again every minute on its own. Tell the user, and leave the service alone unless they ask.
 - **`screenleap list` shows `service` as `needs macOS Accessibility` or `Screen Recording`.** Opening the user's computer ends at once until they turn on `screenleap-service` for it in System Settings, Privacy & Security. If it's already on, it belongs to a build without Screenleap's signature, so they remove it with −, run `screenleap service install` again so macOS asks, and allow it. Tell the user, and leave the service alone unless they ask.
-- **`a share with other -choice, -approve, or -questions is already running`.** The running share asks something else, or asks where yours doesn't, or the other way round. Get its answer with `screenleap wait`, or end it with the `stop` command the message gives, then share again.
-- **`a <kind> is already running at <link>`.** Another kind of share, or a view, is running. Run `screenleap stop`, then start the new one.
-- **`Share already running:`**, before the link. The same kind of share was running, so its options stay as they were, except `-label` and `-llm-session-id`. Run `screenleap stop` first to change the others.
-- **`the screenleap process named "<name>" has no browser, since screenleap view started it`.** If you started that view, run the `disconnect` command the message gives, then share again. Otherwise use another `-id` for the browser.
+- **`Share already running:`**, before the link. A share with the same options was running, so you got its link again. Share again with any other option to replace it with a new share.
+- **`the screenleap process named "<name>" has no browser, since screenleap request-view started it`.** If you started that view, run the `disconnect` command the message gives, then share again. Otherwise use another `-id` for the browser.
 - **`network links are gone`**, or **`flag provided but not defined: -access`**. Leave the option out for a person at this computer, or use `-remote` for anyone else.
 - **`flag provided but not defined: -open`.** Leave it out. A local link opens on this computer on its own, and a remote one never does.
 - **`-allow-hosts takes host names separated by commas, such as github.com,okta.com`**, or the same from `-until-host` or `-until-not-host`. Give host names only, with no `https://`, path, or port.
@@ -62,7 +60,7 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 
 - **`nothing to wait for`.** No share is running, and the last start attempt cleared the one before. Start a share first.
 - **`it ended as reply: read the person's note before going on`.** The person wrote you a note with Done or Enter, such as what they did or why they can't. Read the line after `reply`, act on it, and share again if you still need them.
-- **`it ended without Done: <result>`.** The person didn't press Done. `failed` means they pressed Can't do it, which shows with `-reply=false`, `left` that the person in control was gone 5 minutes, or a screen share's `-left-after`, and `timeout` that time ran out.
+- **`it ended without Done: <result>`.** The person didn't press Done. `failed` means they pressed Can't do it, which shows with `-reply=false`, `left` that the person in control was gone 5 minutes, or a screen share's `-left-after`, `timeout` that time ran out, and `stopped` that `stop` ran or a share with other options under the same `-id` replaced it.
 - **`no-plan`.** The account can no longer share. The user checks their plan.
 - **`the person hasn't shared a tab, window, or screen yet`.** Wait for them with `screenleap screenshot -wait 2m`.
 - **`the share's -allow-hosts leaves out the page the browser shows now`.** `screenshot` shows only what viewers see. Go back to an allowed page.
@@ -70,9 +68,8 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 ## Asking
 
 - **`nobody has answered the ask yet`.** `answer` found the ask still open. Wait with `screenleap wait -id <id> -json`, or check again later.
-- **An ask ended as `stopped` though nobody stopped it.** The session that asked ended, which ends its asks. Ask again, and wait for the answer in the same session.
+- **An ask ended as `stopped` though nobody stopped it.** The session that asked ended, which ends its asks, or a new ask under the same `-id` replaced it. Ask again, and wait for the answer in the same session.
 - **`no ask named "<id>" is open or ended in the last 7 days`.** Use the `id` that `ask -json` printed.
-- **`the ask named "<id>" is still open`.** Get its answer with `screenleap wait -id <id>`, end it with `screenleap stop -id <id>`, or leave `-id` out so the new ask gets its own name.
 - **`the screenleap process named "<name>" isn't an ask`**, or **`an ask runs in a process of its own`**. A browser, view, or screen share uses that name. Leave `-id` out, or give the ask another.
 - **`-choice and -approve add buttons to -message, so give them without -questions`.** A question's options are its buttons. Use `-message` with `-choice`, or put the choices in a question.
 - **`-reply=false hides the reply box, which a share that asks always shows`.** A reply alone answers an ask, so the box stays. Leave out `-reply=false`.
@@ -81,3 +78,21 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 - **`links that open from anywhere need a paid plan`**, on `ask -remote`. Ask without `-remote` if the user is at this computer, or tell them a remote ask needs a paid plan.
 - **`Screenleap's servers don't take remote asks yet`**, on `ask -remote`. Ask without `-remote` if the user is at this computer. Otherwise ask with `screenleap share -remote -control -message "<question>" -choice <a,b>`, which the person answers beside the live page.
 - **`give Screenleap the ask's pictures`**, on `ask -remote -image`. Screenleap's servers didn't take a picture, so the ask didn't start. Ask again once. If it fails again, ask without `-remote` if the user is at this computer, or tell the user, since an approval without its picture asks them to approve what they can't see.
+
+## Another computer's screen
+
+- **`opening another computer's screen needs the Screenleap account it's listed under`.** Ask the user to run `screenleap login` as that account in their own terminal.
+- **`the account lists no computer's screen`.** No computer runs `screenleap service` under this account on these servers. Tell the user. They run `screenleap service install` on that computer, signed in to the same account.
+- **`no computer named "<name>" is in the account's list`** or **`"<name>" names <n> computers`**. Use one of the names the error lists. If none is the one the user meant, ask them.
+- **`someone has <computer>'s screen open now`.** A person or another agent is using it, and opening it would take control from them. Tell the user and wait for them to say it's free. A screen whose Chrome quit without leaving frees itself within 3 minutes.
+- **`someone else opened <computer>'s screen and has control`.** Stop acting on it and tell the user. Run the `disconnect` and `view` commands it gives only when they say to take it back.
+- **`<computer> only shows its screen, since control works only on a Mac`.** It runs Linux, so only `screenshot` works. Tell the user what to do there.
+- **`Screenleap couldn't open <computer>'s screen: The computer didn't answer`**, or **`<computer>'s screen didn't open within 1m30s`**. That computer's service couldn't start, often for a missing macOS permission that `screenleap list` shows as `needs macOS`, or it's asleep. Tell the user, and leave its service alone.
+- **`screenleap request-view takes no computer's name`.** `request-view` asks the user on this computer. To work on another computer the user named, run the `view` command it gives.
+- **`-message, -timeout, -notify, and -page-origin go with screenleap request-view`**, or **`-size goes with a computer's name`**. `screenleap view <computer>` opens another computer and takes only `-id`, `-size`, and `-json`. To see the user's screen on this computer, use `screenleap request-view`.
+- **`the account's list has no link that opens <computer>'s screen`.** Ask the user to run `screenleap service install` on that computer again.
+- **`<x>,<y> is outside the screen, whose screenshot is <width>x<height>`.** Take a new screenshot and pick a position inside it.
+- **`the screenleap process named "<name>" doesn't show another computer's screen`.** Give the action the `-id` that `screenleap view` printed.
+- **`a share of <computer>'s screen only lets a person on this computer watch what the agent sees`.** Run `screenleap share -id <id>` with no other options, or give the user the watch link `view` printed. To have the user take over that computer, they open it from `screenleap.com/browsers`, and you stop.
+- **`the screenleap process named "<name>" opens <computer>'s screen`.** That `-id` holds a computer's screen. Give your browser or share another `-id`.
+- **A click or key does nothing.** The computer's service may let control reach only some apps (`-allow-apps`), and the app under the click, or the one with the keyboard, isn't one of them. Tell the user which app you tried to use.

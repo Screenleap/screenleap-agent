@@ -156,7 +156,7 @@ function setup(argv) {
         "Installs the screenleap program for this computer and a `screenleap` command, and adds the\n" +
         "screenleap skill to Claude Code, Codex, and OpenClaw where they're installed (~/.claude/skills,\n" +
         "~/.codex/skills, ~/.openclaw/skills). Run it again to update. --skill-dir puts the skill in\n" +
-        "that folder instead. Undo it with: npx screenleap uninstall"
+        "that folder instead. Undo it with: npx screenleap@latest uninstall"
     );
     return 0;
   }
@@ -211,7 +211,7 @@ function uninstall(argv) {
   const args = parseArgs(argv, []);
   if (args.help) {
     console.log(
-      "Usage: npx screenleap uninstall\n\nRemoves the program, the screenleap command, and the skill that setup installed.\n" +
+      "Usage: npx screenleap@latest uninstall\n\nRemoves the program, the screenleap command, and the skill that setup installed.\n" +
         "Your sign-in in ~/.config/screenleap stays; delete that folder too to sign out for good."
     );
     return 0;

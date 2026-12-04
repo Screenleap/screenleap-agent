@@ -1,6 +1,6 @@
 # Send the Screenleap link through a messaging app
 
-When `SL_NOTIFY` holds a webhook, `share`, `view`, and `ask` with `-notify` post the link to it once, as they start, and nothing posts without `-notify`. A `-remote` `share -control` or `ask` with `-notify` then waits for the person in the same command, as a local one does. A webhook is an address a messaging app gives out for posting into one chat. Anyone who has it can post there, so treat it like a password.
+When `SL_NOTIFY` holds a webhook, `share`, `request-view`, and `ask` with `-notify` post the link to it once, as they start, and nothing posts without `-notify`. A `-remote` `share -control` or `ask` with `-notify` then waits for the person in the same command, as a local one does. A webhook is an address a messaging app gives out for posting into one chat. Anyone who has it can post there, so treat it like a password.
 
 ## Set it up with the user
 
