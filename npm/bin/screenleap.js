@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The screenleap launcher. `npx screenleap@latest setup` installs the screenleap program for this computer and the
 // agent skill in one step; every other command runs the program, which npm installed from the matching
-// screenleap-<os>-<arch> package.
+// @screenleap/<os>-<arch> package.
 //
 //   setup [--skill-dir <folder>] [--no-skill]   install the program and the skill (run again to update)
 //   uninstall                                   remove what setup installed
@@ -14,10 +14,12 @@ const os = require("os");
 const path = require("path");
 
 const PLATFORMS = {
-  "darwin-arm64": "screenleap-darwin-arm64",
-  "darwin-x64": "screenleap-darwin-x64",
-  "linux-x64": "screenleap-linux-x64",
-  "linux-arm64": "screenleap-linux-arm64",
+  "darwin-arm64": "@screenleap/darwin-arm64",
+  "darwin-x64": "@screenleap/darwin-x64",
+  "linux-x64": "@screenleap/linux-x64",
+  "linux-arm64": "@screenleap/linux-arm64",
+  "win32-x64": "@screenleap/win32-x64",
+  "win32-arm64": "@screenleap/win32-arm64",
 };
 const isWindows = process.platform === "win32";
 const exe = isWindows ? ".exe" : "";

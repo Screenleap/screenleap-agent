@@ -1,6 +1,6 @@
 # Screenleap for Agents
 
-[![npm](https://img.shields.io/npm/v/screenleap)](https://www.npmjs.com/package/screenleap) ![macOS | Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey) [![Skill and installer: Apache-2.0](https://img.shields.io/badge/skill%20%26%20installer-Apache--2.0-blue)](LICENSE)
+[![npm](https://img.shields.io/npm/v/screenleap)](https://www.npmjs.com/package/screenleap) ![macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey) [![Skill and installer: Apache-2.0](https://img.shields.io/badge/skill%20%26%20installer-Apache--2.0-blue)](LICENSE)
 
 [Install](#install) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [FAQ](#faq)
 
@@ -10,9 +10,9 @@
 
 **[Watch the 33-second demo](https://screenleap.github.io/screenleap-agent/demo.mp4)**, recorded from a real Claude Code run.
 
-**At your desk: free, with no account.** On a Mac, the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar) shows a count of the agents waiting for you, and one click opens the stuck agent's browser in a tab. On Linux, the link opens in a tab on the computer itself, or `-notify` posts it to your chat. The stream never leaves the machine.
+**At your desk: free, with no account.** On a Mac, the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar) shows a count of the agents waiting for you, and one click opens the stuck agent's browser in a tab. On Linux or Windows, the link opens in a tab on the computer itself, or `-notify` posts it to your chat. The stream never leaves the machine.
 
-**Away from your desk: [$15 a month](#price) per machine, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, with control on a Mac and watching on Linux.
+**Away from your desk: [$15 a month](#price) per machine, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, with control on a Mac and watching on Windows and Linux.
 
 **When the agent only needs a decision,** such as which account to use or whether to send a draft, it asks, and you answer at your desk or on your phone.
 
@@ -24,7 +24,7 @@ Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwri
 npx screenleap@latest setup
 ```
 
-This installs the `screenleap` command on macOS or Linux. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap` and the skill to `~/.claude/skills`, `~/.codex/skills`, or `~/.openclaw/skills`, for each that exists. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
+This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap` and the skill to `~/.claude/skills`, `~/.codex/skills`, or `~/.openclaw/skills`, for each that exists. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
 Try it. This opens Hacker News in a tab you control, with nothing to sign in to, and prints `done` when you press Done:
 
@@ -38,7 +38,7 @@ Close that Chrome with `screenleap disconnect` when you're done. On a Mac, add t
 screenleap menu install
 ```
 
-Requirements: macOS or Linux, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the installer.
+Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the installer.
 
 ## Start in 2 minutes
 
@@ -70,7 +70,7 @@ screenleap connect -cdp http://127.0.0.1:9222 -id mine
 screenleap share -id mine -control -message "Sign in to LinkedIn, then press Done"
 ```
 
-On Linux, run `google-chrome` in place of the Chrome path, here and below. Close that Chrome with `kill %1` when you're done.
+On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. Close that Chrome with `kill %1` when you're done.
 
 **Your Playwright script hits a sign-in.** It drives the Chrome that `screenleap connect` starts, and hands it to you only on the sign-in page:
 
@@ -210,7 +210,7 @@ A share's first link opens only when you're signed in to Screenleap, so it's the
 
 Everything waiting for you also shows under Needs you on screenleap.com/screens, oldest first.
 
-A `-remote` link keeps working while the agent's machine sleeps or drops offline for up to a day. If it can't, a new link replaces it, `-notify` posts it again, and the agent keeps waiting. While someone watches a share, the machine and its display stay awake on a Mac.
+A `-remote` link keeps working while the agent's machine sleeps or drops offline for up to a day. If it can't, a new link replaces it, `-notify` posts it again, and the agent keeps waiting. While someone watches a share, the machine and its display stay awake on a Mac or Windows.
 
 ## Open the whole screen from anywhere
 
@@ -221,7 +221,7 @@ screenleap remote-access install
 ```
 
 - **Why pay when Chrome Remote Desktop is free?** This screen sits in the same list as your agents' browsers and what waits for you, on screenleap.com and in your Mac's menu bar. Your agents can open it too, as the last bullet shows. And any phone browser opens it, with no app, VPN, or Google account.
-- **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked. On Linux you can watch it.
+- **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked. On Windows and Linux you can watch it.
 - **Nothing is sent until someone opens it.** The Mac shows a notification when a session starts. From the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar), you can end a session or take the screen off your list for an hour.
 - **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name.
 - **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac, acts on it with `screenleap click`, `type`, `key`, `scroll`, and `drag`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
@@ -264,7 +264,7 @@ Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) a
 | Link opens on this computer | ✓ no account needed | ✓ |
 | Menu bar icon with a count of what waits for you (Mac) | ✓ no account needed | ✓ |
 | Link opens anywhere, phone on cellular included | | ✓ no limit |
-| This machine's whole screen from anywhere (`screenleap remote-access`) | | ✓ control on a Mac, watch on Linux |
+| This machine's whole screen from anywhere (`screenleap remote-access`) | | ✓ control on a Mac, watch on Windows and Linux |
 | Alert with the link in Telegram, Slack, Discord, Teams, or a webhook | ✓ link opens only on this computer | ✓ opens on your phone |
 | Done, or a reply in your own words, for the agent | ✓ | ✓ |
 | Questions and approvals (`screenleap ask`) | ✓ | ✓ |
