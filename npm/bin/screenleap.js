@@ -19,6 +19,8 @@ const PLATFORMS = {
   "linux-x64": "screenleap-linux-x64",
   "linux-arm64": "screenleap-linux-arm64",
 };
+const isWindows = process.platform === "win32";
+const exe = isWindows ? ".exe" : "";
 
 // Agents that read skills from a folder in the home directory. A skill goes into each one that exists.
 const SKILL_HOMES = [
@@ -33,10 +35,18 @@ function dataDir() {
   const base = process.env.XDG_DATA_HOME || path.join(os.homedir(), ".local", "share");
   return path.join(base, "screenleap");
 }
-const programPath = () => path.join(dataDir(), "bin", "screenleap");
-// The copy `screenleap service install` runs the service from, as service.go's serviceProgramPath names it.
+// Windows makes symlinks only in Developer Mode, so there the program itself goes in ~/.local/bin, which setup puts on
+// the user's PATH.
+const programPath = () => (isWindows ? path.join(linkDir(), "screenleap.exe") : path.join(dataDir(), "bin", "screenleap"));
+// The copy `screenleap remote-access install` runs the service from, as service.go's serviceProgramPath names it.
 const serviceProgramPath = () =>
-  path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "service", "screenleap-service");
+  path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "service", `screenleap-service${exe}`);
+// The copy `screenleap menu install` runs the Mac menu bar icon from, as menu.go's installMenuApp names it.
+const menuProgramPath = () =>
+  path.join(
+    process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"),
+    "screenleap", "menu", "Screenleap for Agents.app", "Contents", "MacOS", "screenleap-menu",
+  );
 const linkDir = () => path.join(os.homedir(), ".local", "bin");
 
 function packagedBinary() {
@@ -47,7 +57,7 @@ function packagedBinary() {
     process.exit(2);
   }
   try {
-    return require.resolve(`${pkg}/bin/screenleap`);
+    return require.resolve(`${pkg}/bin/screenleap${exe}`);
   } catch (e) {
     console.error(
       `screenleap: the ${pkg} package is missing, so npm skipped this computer's build.\n` +
@@ -67,17 +77,58 @@ function copyDir(src, dst) {
   }
 }
 
-// Replaces a file by renaming a full copy over it, so a screenleap program already running keeps its old file.
-function replaceFile(src, dst, mode) {
+// Replaces a file by renaming a full copy over it, so a screenleap program already running keeps its old file. Windows
+// won't rename over a running program, but lets it be renamed, so there the old one moves aside first and goes once
+// nothing runs it. prepare, when given, changes the copy before it takes the file's place.
+function replaceFile(src, dst, mode, prepare) {
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   const tmp = `${dst}.new-${process.pid}`;
   fs.copyFileSync(src, tmp);
   fs.chmodSync(tmp, mode);
+  if (prepare) prepare(tmp);
+  if (isWindows) {
+    removeOldCopies(dst);
+    if (fs.existsSync(dst)) fs.renameSync(dst, `${dst}.old-${process.pid}`);
+  }
   fs.renameSync(tmp, dst);
+  if (isWindows) removeOldCopies(dst);
+}
+
+// Makes a Windows program start without a console window, which Task Scheduler would open on the desktop each time it
+// starts the service, as placeServiceProgram in service_windows.go does: the PE header's Subsystem field, past its 4-byte
+// signature, 20-byte file header, and 68 bytes of optional header, becomes 2, IMAGE_SUBSYSTEM_WINDOWS_GUI.
+function makeWindowless(file) {
+  const fd = fs.openSync(file, "r+");
+  try {
+    const bytes = Buffer.alloc(4);
+    fs.readSync(fd, bytes, 0, 4, 0x3c);
+    const header = bytes.readUInt32LE(0);
+    fs.readSync(fd, bytes, 0, 4, header);
+    if (bytes.toString("latin1") !== "PE\0\0") throw new Error(`${file} isn't a Windows program`);
+    const subsystem = Buffer.alloc(2);
+    subsystem.writeUInt16LE(2, 0);
+    fs.writeSync(fd, subsystem, 0, 2, header + 4 + 20 + 68);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function removeOldCopies(file) {
+  const dir = path.dirname(file);
+  const prefix = `${path.basename(file)}.old-`;
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.startsWith(prefix)) continue;
+    try {
+      fs.unlinkSync(path.join(dir, name));
+    } catch (e) {
+      // Still running: the next setup removes it.
+    }
+  }
 }
 
 function onPath(dir) {
-  return (process.env.PATH || "").split(path.delimiter).some((p) => p && path.resolve(p) === path.resolve(dir));
+  const same = (a, b) => (isWindows ? a.toLowerCase() === b.toLowerCase() : a === b);
+  return (process.env.PATH || "").split(path.delimiter).some((p) => p && same(path.resolve(p), path.resolve(dir)));
 }
 
 function isOurLink(file) {
@@ -89,8 +140,20 @@ function isOurLink(file) {
 }
 
 // Puts a `screenleap` command on PATH that points at the program: in ~/.local/bin, or else in the first folder on
-// PATH this user can write to, such as /opt/homebrew/bin. Never replaces a screenleap that isn't ours.
+// PATH this user can write to, such as /opt/homebrew/bin. Never replaces a screenleap that isn't ours. On Windows the
+// program is already in ~/.local/bin, which goes on the user's PATH instead.
 function linkCommand() {
+  if (isWindows) {
+    const dir = linkDir();
+    if (onPath(dir)) return { dir, onPath: true, made: [] };
+    try {
+      changeUserPath(dir, "add");
+      return { dir, onPath: false, made: [], addedToPath: true };
+    } catch (e) {
+      console.error(`screenleap: ${e.message}`);
+      return { dir, onPath: false, made: [] };
+    }
+  }
   const candidates = [linkDir()];
   for (const dir of ["/opt/homebrew/bin", "/usr/local/bin"]) if (onPath(dir)) candidates.push(dir);
   const made = [];
@@ -115,6 +178,39 @@ function linkCommand() {
     }
   }
   return { dir: made[0], onPath: false, made };
+}
+
+// Adds dir to, or removes it from, the user's PATH as Windows keeps it, leaving other entries' %VARIABLES% as they are,
+// and tells open programs, so terminals started from now on find it.
+function changeUserPath(dir, change) {
+  const script = `
+$key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+$raw = [string]$key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+$dir = $env:SCREENLEAP_PATH_DIR
+$entries = @($raw -split ';' | Where-Object { $_ -ne '' })
+function Test-Ours($entry) { [Environment]::ExpandEnvironmentVariables($entry).TrimEnd('\\') -eq $dir.TrimEnd('\\') }
+$ours = @($entries | Where-Object { Test-Ours $_ })
+if ($env:SCREENLEAP_PATH_CHANGE -eq 'add') {
+  if ($ours.Count -gt 0) { exit 0 }
+  $entries += $dir
+} else {
+  if ($ours.Count -eq 0) { exit 0 }
+  $entries = @($entries | Where-Object { -not (Test-Ours $_) })
+}
+$key.SetValue('Path', ($entries -join ';'), 'ExpandString')
+try {
+  Add-Type -Namespace Screenleap -Name Native -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, UIntPtr wParam, string lParam, uint flags, uint timeout, out UIntPtr result);'
+  $result = [UIntPtr]::Zero
+  [void][Screenleap.Native]::SendMessageTimeout([IntPtr]0xffff, 0x1A, [UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$result)
+} catch {}
+`;
+  const run = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], {
+    encoding: "utf8",
+    env: { ...process.env, SCREENLEAP_PATH_DIR: dir, SCREENLEAP_PATH_CHANGE: change },
+  });
+  if (run.status !== 0) {
+    throw new Error(`could not ${change === "add" ? "add" : "remove"} ${dir} ${change === "add" ? "to" : "from"} your PATH: ${(run.stderr || run.error || "").toString().trim()}`);
+  }
 }
 
 function skillTargets(args) {
@@ -161,12 +257,16 @@ function setup(argv) {
     return 0;
   }
   const bin = packagedBinary();
-  console.log("Installing Screenleap for agents:");
+  console.log("Installing Screenleap for Agents:");
   replaceFile(bin, programPath(), 0o755);
   console.log(`  program  ${programPath()}`);
   if (fs.existsSync(serviceProgramPath())) {
-    replaceFile(bin, serviceProgramPath(), 0o755);
-    console.log(`  service  ${serviceProgramPath()}, which takes the update when it next starts, or now with: screenleap service install`);
+    replaceFile(bin, serviceProgramPath(), 0o755, isWindows ? makeWindowless : undefined);
+    console.log(`  service  ${serviceProgramPath()}, which takes the update when it next starts, or now with: screenleap remote-access install`);
+  }
+  if (fs.existsSync(menuProgramPath())) {
+    replaceFile(bin, menuProgramPath(), 0o755);
+    console.log(`  menu     ${menuProgramPath()}, which takes the update when it next starts, or now with: screenleap menu install`);
   }
 
   const link = linkCommand();
@@ -192,7 +292,14 @@ function setup(argv) {
         "  npx screenleap@latest setup --skill-dir <folder>\n"
     );
   }
-  if (!link.onPath) {
+  if (link.addedToPath) {
+    console.log(`Added ${link.dir} to your PATH. Open a new terminal, or restart your agent, to run screenleap there.\n`);
+  } else if (!link.onPath && isWindows) {
+    console.log(
+      `${link.dir} isn't on your PATH yet. Add it under "Edit environment variables for your account" in Windows'\n` +
+        `settings, so you and your agents can run screenleap.\n`
+    );
+  } else if (!link.onPath) {
     const target = link.dir || path.dirname(programPath());
     console.log(
       `${target} isn't on your PATH yet. Add it so you and your agents can run screenleap:\n` +
@@ -217,7 +324,7 @@ function uninstall(argv) {
     return 0;
   }
   const removed = [];
-  for (const dir of [linkDir(), "/opt/homebrew/bin", "/usr/local/bin"]) {
+  for (const dir of isWindows ? [] : [linkDir(), "/opt/homebrew/bin", "/usr/local/bin"]) {
     const file = path.join(dir, "screenleap");
     if (isOurLink(file)) {
       fs.unlinkSync(file);
@@ -225,13 +332,26 @@ function uninstall(argv) {
     }
   }
   if (fs.existsSync(programPath())) {
-    fs.unlinkSync(programPath());
+    if (isWindows) {
+      fs.renameSync(programPath(), `${programPath()}.old-${process.pid}`);
+      removeOldCopies(programPath());
+    } else {
+      fs.unlinkSync(programPath());
+    }
     removed.push(programPath());
     // Its folders, once empty.
     for (const dir of [path.dirname(programPath()), dataDir()]) {
       try {
         fs.rmdirSync(dir);
       } catch (e) {}
+    }
+    if (isWindows && !fs.existsSync(linkDir())) {
+      try {
+        changeUserPath(linkDir(), "remove");
+        removed.push(`${linkDir()} from your PATH`);
+      } catch (e) {
+        console.error(`screenleap: ${e.message}`);
+      }
     }
   }
   for (const parts of SKILL_HOMES) {
@@ -243,7 +363,7 @@ function uninstall(argv) {
       removed.push(skill);
     }
   }
-  if (removed.length === 0) console.log("Nothing to remove: Screenleap for agents isn't installed by setup here.");
+  if (removed.length === 0) console.log("Nothing to remove: Screenleap for Agents isn't installed by setup here.");
   else for (const r of removed) console.log(`Removed ${r}`);
   return 0;
 }

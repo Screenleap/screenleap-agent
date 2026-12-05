@@ -27,25 +27,24 @@ The user does these steps in their app. Pick the app they read on their phone.
 - **Google Chat, Mattermost, or Rocket.Chat.** Their incoming webhooks work as they are.
 - **WhatsApp, SMS, or email.** These have no plain webhook. Make a Zapier, Make, or n8n flow that starts with a webhook trigger and sends its `text` field on to that app, and use the trigger's address.
 
-Any other `https` address gets a JSON post with `text` (the whole message), `url`, `message`, and `expiresAt`.
+Any other `https` address gets a JSON post with `text` (the whole message), `url`, `message`, and, with `-timeout`, `expiresAt`.
 
 ## What the person gets
 
 ```
 Sign in to GitHub, then press Done
 https://www.screenleap.com/123456789
-From build-server. Ends in 15 minutes.
 ```
 
-The first line is the share's `-message`, or a plain request for help when it has none. A `local` share says it opens only on that computer. A share with no time limit leaves out "Ends in". The CLI turns off link previews and mentions, so the app doesn't fetch the link and the post can't ping the whole channel.
+The first line is the share's `-message`, or a plain request for help when it has none. A `local` share adds that it opens only on the agent's computer. The CLI turns off link previews and mentions, so the app doesn't fetch the link and the post can't ping the whole channel.
 
 ## When it goes wrong
 
 - **`could not send the link to <app>, so the share ended: <reason>`.** The share is over, and `wait` says `nothing to wait for`. An `HTTP 4xx` reason means the app refused the post, because the webhook was deleted or mistyped or the chat is gone, so the user makes a new one. A certificate or connection error means the app couldn't be reached. Reach the person another way meanwhile.
 - **`SL_NOTIFY takes an https:// webhook address, ...`, or `a Telegram SL_NOTIFY address looks like ...`.** `SL_NOTIFY` holds part of an address. Ask the user to copy the whole one again.
-- **`-notify posts the link to the webhook in SL_NOTIFY, which isn't set, ...`.** Walk the user through the setup above, and meanwhile send the link yourself.
+- **`-notify posted nothing, since SL_NOTIFY isn't set.`** Walk the user through the setup above, and meanwhile send the link yourself.
 - **`-notify takes no value, ...`, or `the page given is a chat webhook address, ...`.** A webhook address went after `-notify` or in place of the page. Put it in `SL_NOTIFY` instead, and give `-notify` alone.
 - **The person had to sign in to Screenleap from the post.** Only a Telegram chat with one person gets `viewerUrlWithToken`, which needs no sign-in. Slack, Discord, Teams, other webhooks, and Telegram groups get `viewerUrl`, since everyone there could open it.
 - **`the running screenleap process is older than this command, so it didn't post the link, ...`.** An older version of the browser is still running. Run the `disconnect` command it gives, then start the browser again.
 - **The JSON shows `notified`, but no message arrived.** The post reached the app. Ask the user to check that chat and its notification settings.
-- **`-notify posts only when a share starts, so it didn't post this link.`** A share was already running. Run `screenleap stop`, then start the share again to post a fresh link.
+- **`-notify didn't post, since the share was already running.`** Run `screenleap stop`, then start the share again to post a fresh link.
