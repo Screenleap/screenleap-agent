@@ -41,7 +41,7 @@ jobs:
             if [ "$(npm view "$package@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
               echo "$package $VERSION is already on npm"
             elif ! npm publish "./$tgz" 2>&1 | tee publish.log; then
-              grep -q "cannot publish over the previously published version" publish.log || exit 1
+              grep -qi "cannot publish over" publish.log || exit 1
               echo "$package $VERSION was already on npm"
             fi
           done
