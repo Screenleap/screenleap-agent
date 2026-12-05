@@ -37,7 +37,7 @@ jobs:
           launcher="screenleap-$VERSION.tgz"
           test -f "$launcher"
           for tgz in $(ls *.tgz | grep -vxF "$launcher") "$launcher"; do
-            package=${tgz%-"$VERSION".tgz}
+            package=$(tar -xzOf "$tgz" package/package.json | jq -r .name)
             if [ "$(npm view "$package@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
               echo "$package $VERSION is already on npm"
             elif ! npm publish "./$tgz" 2>&1 | tee publish.log; then
