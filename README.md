@@ -223,13 +223,13 @@ screenleap wait -id github-account
 
 A share's first link opens only when you're signed in to Screenleap, so it's the one to use anywhere others might see it. Add `-json` to read the links, `viewerUrl` and `viewerUrlWithToken`, from a script.
 
-Everything waiting for you also shows under Needs you on screenleap.com/screens, oldest first.
+Everything waiting for you also shows under Needs you on screenleap.com/agents, oldest first.
 
 A `-remote` link keeps working while the agent's machine sleeps or drops offline for up to a day. If it can't, a new link replaces it, `-notify` posts it again, and the agent keeps waiting. While someone watches a share, the machine and its display stay awake on a Mac or Windows.
 
 ## Open the whole screen from anywhere
 
-With the [$15 plan](https://www.screenleap.com/upgrade/AGENTS) for this machine, this keeps the machine's whole screen on your Screens page at screenleap.com/screens, starting at each login:
+With the [$15 plan](https://www.screenleap.com/upgrade/AGENTS) for this machine, this keeps the machine's whole screen on your Agents page at screenleap.com/agents, starting at each login:
 
 ```bash
 screenleap remote-access install
@@ -329,7 +329,7 @@ lsof -nP -i -a -c screenleap
 
 **Can the agent see the password I type?** The agent drives that Chrome, so in principle it can read the page. The skill tells it to stay out of the browser while you have control, but nothing stops it. Use it with agents you'd already trust with that account.
 
-**Is the relay end-to-end encrypted?** With `-e2e`, yes. Add it to a `-remote` share or ask, and its key sits after the `#` in the link, which browsers never send to a server. Screenleap's servers then pass on the page's pictures, the agent's message, and your clicks, typing, and answers without being able to read them. You still trust the viewer page Screenleap serves, as with any encryption in a browser. It's off by default because your Screens page on screenleap.com and the menu bar on your other computers never get the key, so open only the links the command prints. Without `-e2e`, a link that opens anywhere sends the screen and your clicks and keys over TLS through Screenleap's servers, which hold frames at most an hour to relay them and never save them. The link on the computer itself never leaves it.
+**Is the relay end-to-end encrypted?** With `-e2e`, yes. Add it to a `-remote` share or ask, and its key sits after the `#` in the link, which browsers never send to a server. Screenleap's servers then pass on the page's pictures, the agent's message, and your clicks, typing, and answers without being able to read them. You still trust the viewer page Screenleap serves, as with any encryption in a browser. It's off by default because your Agents page on screenleap.com and the menu bar on your other computers never get the key, so open only the links the command prints. Without `-e2e`, a link that opens anywhere sends the screen and your clicks and keys over TLS through Screenleap's servers, which hold frames at most an hour to relay them and never save them. The link on the computer itself never leaves it.
 
 **Does it work with Chrome in a normal window?** Yes. `screenleap connect -headed` starts one, and `screenleap connect -cdp` joins any Chrome started with `--remote-debugging-port`.
 
