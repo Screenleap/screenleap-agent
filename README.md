@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/screenleap)](https://www.npmjs.com/package/screenleap) ![macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey) [![Skill and installer: Apache-2.0](https://img.shields.io/badge/skill%20%26%20installer-Apache--2.0-blue)](LICENSE)
 
-[Install](#install) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [FAQ](#faq)
+[Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [FAQ](#faq)
 
 **Screenleap lets your AI agent hand you its browser so you can unblock it from anywhere.** Your agents can run their browsers headless, so no Chrome window pops up over your work or takes a screen another job needs. When an agent gets stuck on a sign-in, a 2FA code, or a step it can't work out, it tells you. You do the step and press Done, and the agent carries on, instead of sitting stuck until you happen to check.
 
@@ -16,7 +16,7 @@
 
 **When the agent only needs a decision,** such as which account to use or whether to send a draft, it asks, and you answer at your desk or on your phone.
 
-Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP). Viewing and control work in any browser, with nothing to install.
+Works with Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP). Viewing and control work in any browser, with nothing to install.
 
 ## Install
 
@@ -24,7 +24,7 @@ Works with Claude Code, Codex, OpenClaw, or anything that drives Chrome (Playwri
 npx screenleap@latest setup
 ```
 
-This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap` and the skill to `~/.claude/skills`, `~/.codex/skills`, or `~/.openclaw/skills`, for each that exists. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
+This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap` and the skill to `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. Cursor also reads Claude Code's and Codex's skills, so it gets its own copy only when neither of those is installed. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
 Try it. This opens Hacker News in a tab you control, with nothing to sign in to, and prints `done` when you press Done:
 
@@ -39,6 +39,21 @@ screenleap menu install
 ```
 
 Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the installer.
+
+## Let your agent set it up
+
+Paste this into Claude Code, Codex, Gemini CLI, Pi, Cursor, or another coding agent on the computer to set up:
+
+```text
+Set up Screenleap for Agents on this computer:
+
+1. Run `npx screenleap@latest setup` to install the screenleap command and its agent skill. If your shell can't find screenleap afterwards, use the command path setup printed. Setup adds the skill for Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor. If you're another agent, add `--skill-dir <the folder you read skills from>`.
+2. On a Mac, run `screenleap menu install` to add the menu bar icon. Skip this on Windows and Linux.
+
+If your sandbox blocks a step, for example by blocking network access or writes outside this folder, ask me to let you run it outside the sandbox.
+
+Then tell me what each step printed. If you can't use the Screenleap skill yet, tell me how to load it, such as `/skills reload` in Gemini CLI, `/reload` in Pi, or a new session.
+```
 
 ## Start in 2 minutes
 
@@ -219,6 +234,8 @@ With the [$15 plan](https://www.screenleap.com/upgrade/AGENTS) for this machine,
 ```bash
 screenleap remote-access install
 ```
+
+On a Mac, a dialog says why it needs Screen Recording and Accessibility. Choose Continue, then turn on screenleap-service in each list System Settings shows.
 
 - **Why pay when Chrome Remote Desktop is free?** This screen sits in the same list as your agents' browsers and what waits for you, on screenleap.com and in your Mac's menu bar. Your agents can open it too, as the last bullet shows. And any phone browser opens it, with no app, VPN, or Google account.
 - **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked. On Windows and Linux you can watch it.

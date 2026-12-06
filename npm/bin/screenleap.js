@@ -24,12 +24,19 @@ const PLATFORMS = {
 const isWindows = process.platform === "win32";
 const exe = isWindows ? ".exe" : "";
 
-// Agents that read skills from a folder in the home directory. A skill goes into each one that exists.
+// Agents that read skills from a folder in the home directory. A skill goes into each one whose agent folder exists.
 const SKILL_HOMES = [
   [".claude", "skills"],
   [".codex", "skills"],
   [".openclaw", "skills"],
+  [".gemini", "skills"],
+  [".pi", "agent", "skills"],
+  [".cursor", "skills"],
 ];
+// Cursor also reads Claude Code's and Codex's skills, so a copy in its own folder too would load the skill twice.
+const CURSOR_ALSO_READS = [".claude", ".codex"];
+const AGENT_NAMES = "Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor";
+const AGENT_FOLDERS = "~/.claude, ~/.codex, ~/.openclaw, ~/.gemini, ~/.pi, or ~/.cursor";
 
 // Where setup keeps the program, outside npx's cache, which npm may clear. Not ~/.screenleap: that is the Mac app's
 // settings file.
@@ -217,11 +224,15 @@ try {
 
 function skillTargets(args) {
   if (args.dir) return [path.resolve(args.dir)];
-  return SKILL_HOMES.filter(([agent]) => fs.existsSync(path.join(os.homedir(), agent))).map((parts) =>
-    path.join(os.homedir(), ...parts)
-  );
+  const found = SKILL_HOMES.filter(([agent]) => fs.existsSync(path.join(os.homedir(), agent)));
+  const cursorReadsAnother = found.some(([agent]) => CURSOR_ALSO_READS.includes(agent));
+  return found
+    .filter(([agent]) => agent !== ".cursor" || !cursorReadsAnother)
+    .map((parts) => path.join(os.homedir(), ...parts));
 }
 
+// Copies the skill to each target, and takes back an earlier copy in Cursor's folder that the targets now skip, since
+// Cursor would load it beside the copy it reads from Claude Code's or Codex's folder.
 function copySkill(targets) {
   const src = path.join(__dirname, "..", "skills", "screenleap");
   for (const dir of targets) {
@@ -229,6 +240,23 @@ function copySkill(targets) {
     copyDir(src, dst);
     console.log(`  skill    ${dst}`);
   }
+  const cursorReads = CURSOR_ALSO_READS.map((agent) => path.join(os.homedir(), agent, "skills"));
+  if (targets.some((dir) => cursorReads.includes(dir))) {
+    const removed = removeOurSkill(path.join(os.homedir(), ".cursor", "skills"));
+    if (removed) console.log(`  removed  ${removed}, since Cursor reads the skill from another agent's folder`);
+  }
+}
+
+// Deletes the screenleap skill in dir when this package put it there, and returns its path, or null.
+function removeOurSkill(dir) {
+  const skill = path.join(dir, "screenleap");
+  const md = path.join(skill, "SKILL.md");
+  // Only a skill this package installed: its SKILL.md names it screenleap.
+  if (fs.existsSync(md) && /^name:\s*screenleap\s*$/m.test(fs.readFileSync(md, "utf8"))) {
+    fs.rmSync(skill, { recursive: true, force: true });
+    return skill;
+  }
+  return null;
 }
 
 function parseArgs(args, known) {
@@ -252,9 +280,8 @@ function setup(argv) {
     console.log(
       "Usage: npx screenleap@latest setup [--skill-dir <folder>] [--no-skill]\n\n" +
         "Installs the screenleap program for this computer and a `screenleap` command, and adds the\n" +
-        "screenleap skill to Claude Code, Codex, and OpenClaw where they're installed (~/.claude/skills,\n" +
-        "~/.codex/skills, ~/.openclaw/skills). Run it again to update. --skill-dir puts the skill in\n" +
-        "that folder instead. Undo it with: npx screenleap@latest uninstall"
+        `screenleap skill to ${AGENT_NAMES} where they're installed. Run it again to update.\n` +
+        "--skill-dir puts the skill in that folder instead. Undo it with: npx screenleap@latest uninstall"
     );
     return 0;
   }
@@ -290,7 +317,7 @@ function setup(argv) {
   console.log("");
   if (!args.noSkill && skillCount === 0) {
     console.log(
-      "No ~/.claude, ~/.codex, or ~/.openclaw folder found, so no skill was added. Name your agent's skills folder:\n" +
+      `No ${AGENT_FOLDERS} folder found, so no skill was added. Name your agent's skills folder:\n` +
         "  npx screenleap@latest setup --skill-dir <folder>\n"
     );
   }
@@ -357,13 +384,8 @@ function uninstall(argv) {
     }
   }
   for (const parts of SKILL_HOMES) {
-    const skill = path.join(os.homedir(), ...parts, "screenleap");
-    const md = path.join(skill, "SKILL.md");
-    // Only a skill this package installed: its SKILL.md names it screenleap.
-    if (fs.existsSync(md) && /^name:\s*screenleap\s*$/m.test(fs.readFileSync(md, "utf8"))) {
-      fs.rmSync(skill, { recursive: true, force: true });
-      removed.push(skill);
-    }
+    const skill = removeOurSkill(path.join(os.homedir(), ...parts));
+    if (skill) removed.push(skill);
   }
   if (removed.length === 0) console.log("Nothing to remove: Screenleap for Agents isn't installed by setup here.");
   else for (const r of removed) console.log(`Removed ${r}`);
@@ -376,15 +398,15 @@ function installSkill(argv) {
     console.log(
       "Usage: screenleap install-skill [folder]\n\n" +
         "Copies the screenleap skill, which tells an agent how to hand its browser to you, into\n" +
-        "~/.claude/skills, ~/.codex/skills, and ~/.openclaw/skills, for each of those agents found\n" +
-        "on this computer. Give a folder to copy it there instead."
+        `the skills folder of ${AGENT_NAMES}, for each found on this computer.\n` +
+        "Give a folder to copy it there instead."
     );
     return 0;
   }
   const targets = skillTargets({ dir: args._[0] });
   if (targets.length === 0) {
     console.error(
-      "screenleap: found no ~/.claude, ~/.codex, or ~/.openclaw folder. Name the folder your agent reads skills from:\n" +
+      `screenleap: found no ${AGENT_FOLDERS} folder. Name the folder your agent reads skills from:\n` +
         "  screenleap install-skill <folder>"
     );
     return 2;
