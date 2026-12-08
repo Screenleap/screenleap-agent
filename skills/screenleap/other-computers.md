@@ -23,6 +23,7 @@ Put the computer's name first in each command for it, as above, since with no na
 
 `screenleap remote-access install` opens this computer to remote control by anyone signed in to the Screenleap account. Run it only when the user asks you directly.
 - When it says macOS hasn't allowed a permission, tell the user to choose Continue in Screenleap's dialog on this Mac's screen and turn on `screenleap-service` in each list System Settings shows. Then check that `screenleap status remote-access` shows no `missingPermissions`.
+- When it says `View only: remote control needs the $15 plan`, the account is free, so the screen only shows and lists no agent sessions. Tell the user, with the link it prints.
 - Add `-nopasswd` only when the user asks for it, since its link then controls the computer with no sign-in.
 - Send a computer's screen link from `screenleap list` only when the user asks for it, only to them, in a private chat.
 
