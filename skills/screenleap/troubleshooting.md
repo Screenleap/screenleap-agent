@@ -75,6 +75,7 @@ Each command exits 0 when it worked, and `wait`, or a `share` or `ask` that wait
 
 ## Waiting and viewing
 
+- **`this session hasn't shared, asked, or opened anything in the last 7 days`**, or **`<name> has ended`**. `screenleap view -last` found nothing of this session's to open again. Share or ask again, or name what to open, from `screenleap list`.
 - **`nothing needs you right now`.** `screenleap view` ran with no name, which opens only a request waiting for the user. Name what to open, from `screenleap list`.
 - **`nothing to wait for`.** No share is running, and the last start attempt cleared the one before. Start a share first.
 - **`it ended as reply: read the person's note before going on`.** The person wrote you a note with Done or Enter, such as what they did or why they can't. Read the line after `reply`, act on it, and share again if you still need them.

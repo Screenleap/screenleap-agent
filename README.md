@@ -6,7 +6,7 @@
 
 **Screenleap lets your AI agents finish jobs that need you, wherever you are.** Agents can do most of a job alone, but some steps need a person: a sign-in, a 2FA code, a CAPTCHA, or an OK before a payment. When your agent hits one, it hands you its browser. You do the step on your phone in seconds, and the agent finishes the job instead of sitting stuck until you happen to check. Its browser can stay headless the whole time, so no Chrome window pops up over your work or takes a screen another job needs.
 
-[![Claude Code hits a sign-in code, sends a link, the code is typed on a phone, Done is pressed, and the agent finishes the job](https://screenleap.github.io/screenleap-agent/preview.gif)](https://screenleap.github.io/screenleap-agent/phone.mp4)
+[![At a desk, an agent's browser opens in front of you for a CAPTCHA. Away, an agent sends a link, the code is typed on a phone, Done is pressed, and the agent finishes the job](https://screenleap.github.io/screenleap-agent/preview.gif)](https://screenleap.github.io/screenleap-agent/demo.mp4)
 
 **Watch it:** [at your desk](https://screenleap.github.io/screenleap-agent/desk.mp4), where the agent's browser opens in front of you, or [from your phone](https://screenleap.github.io/screenleap-agent/phone.mp4).
 
@@ -29,12 +29,12 @@ This installs the `screenleap` command on macOS, Linux, or Windows. It also adds
 Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to. `screenleap view` opens it in a tab you control, and `screenleap wait` prints `done` when you press Done:
 
 ```bash
-screenleap share https://news.ycombinator.com -control -allow-hosts news.ycombinator.com -message "Look around, then press Done"
-screenleap view default
-screenleap wait
+screenleap share hn https://news.ycombinator.com -control -message "Look around, then press Done"
+screenleap view hn
+screenleap wait hn
 ```
 
-In a herdr pane, use the name `share` prints in place of `default`. Close that Chrome with `screenleap stop` when you're done. On a Mac, add the menu bar icon, also with no account:
+Close that Chrome with `screenleap stop hn` when you're done. On a Mac, add the menu bar icon, also with no account:
 
 ```bash
 screenleap menu install
@@ -75,9 +75,9 @@ Each of these runs with no account. A share prints its link, `screenleap view` o
 **Your agent needs you to sign in to LinkedIn.** This starts a headless Chrome on LinkedIn's sign-in page and hands it to you:
 
 ```bash
-screenleap share https://www.linkedin.com/login -control -allow-hosts linkedin.com -message "Sign in to LinkedIn, then press Done"
-screenleap view default
-screenleap wait
+screenleap share linkedin https://www.linkedin.com/login -control -allow-hosts linkedin.com -message "Sign in to LinkedIn, then press Done"
+screenleap view linkedin
+screenleap wait linkedin
 ```
 
 **Your script already runs its own Chrome.** Attach to it, then hand it over:
