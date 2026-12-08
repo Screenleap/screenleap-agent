@@ -2,6 +2,20 @@
 
 When `SL_NOTIFY` holds a webhook, `share`, `request-view`, and `ask` with `-notify` post the link to it once, as they start, and nothing posts without `-notify`. A `-remote` `share -control` or `ask` with `-notify` then waits for the person in the same command, as a local one does. A webhook is an address a messaging app gives out for posting into one chat. Anyone who has it can post there, so treat it like a password.
 
+## Reach a person away from this screen
+
+For a person away from this computer, run the share like this:
+```bash
+screenleap share -remote -control -allow-hosts github.com -timeout 1h -message "Sign in to GitHub, then press Done" -json
+screenleap wait
+```
+- **Give them time.** A person reading a message may take a while, so pass a longer `-timeout`, such as `1h`.
+- **Write a message that stands alone.** In your own message, say what to do, give the link, and say when it ends. Name the site, such as "Sign in to GitHub", not just "help me". With `-notify`, `-message` is the post's first line, so write it the same way.
+- **Check that it went out.** The share's JSON shows `"notified":"slack"` or the like once the CLI posted. If `share` fails with `could not send the link to <app>, so the share ended`, reach the person another way, or fix the webhook (below).
+- **Remind or resend.** `viewers` in `screenleap status` rises above 0 once someone opens the link, though a link checker in an email or chat app counts too, and a local share's own tab counts from the start. If it stays at 0, remind them through your own tool. `-notify` posts once per share, so after `timeout` or `left`, start a new share to send a new link.
+- **A sleep keeps the link.** A `-remote` ask keeps its link while this computer sleeps, up to its `-timeout`. A `-remote` share keeps its link while this computer sleeps or goes offline for up to a day, or 5 minutes on a plan with a daily limit. Past that, it moves to a new link, and `wait` keeps waiting. `-notify` posts the new link. If you sent the link yourself, check `viewerUrlWithToken` in `screenleap status` when you resume, and send the person the new one if it changed.
+- **Close the loop.** After `wait` returns, tell the person how it went through the same tool, such as "Signed in, thanks." A webhook can't do this, since the CLI posts only when the share starts.
+
 ## Set it up with the user
 
 The user does these steps in their app. Pick the app they read on their phone.
@@ -45,6 +59,6 @@ The first line is the share's `-message`, or a plain request for help when it ha
 - **`-notify posted nothing, since SL_NOTIFY isn't set.`** Walk the user through the setup above, and meanwhile send the link yourself.
 - **`-notify takes no value, ...`, or `the page given is a chat webhook address, ...`.** A webhook address went after `-notify` or in place of the page. Put it in `SL_NOTIFY` instead, and give `-notify` alone.
 - **The person had to sign in to Screenleap from the post.** Only a Telegram chat with one person gets `viewerUrlWithToken`, which needs no sign-in. Slack, Discord, Teams, other webhooks, and Telegram groups get `viewerUrl`, since everyone there could open it.
-- **`the running screenleap process is older than this command, so it didn't post the link, ...`.** An older version of the browser is still running. Run the `disconnect` command it gives, then start the browser again.
+- **`the running screenleap process is older than this command, so it didn't post the link, ...`.** An older version of the browser is still running. Run the `stop` command it gives, then start the share again.
 - **The JSON shows `notified`, but no message arrived.** The post reached the app. Ask the user to check that chat and its notification settings.
-- **`-notify didn't post, since the share was already running.`** Run `screenleap stop`, then start the share again to post a fresh link.
+- **`-notify didn't post, since the share was already running.`** Start the share again with `-force` to post a new link.
