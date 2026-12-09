@@ -21,7 +21,7 @@ ls "${XDG_CONFIG_HOME:-$HOME/.config}"/screenleap/login-*.json 2>/dev/null && ec
 test -n "$SL_EMAIL" && test -n "$SL_PASSWD" && echo "account in the environment"
 test -n "$SL_NOTIFY" && echo "messaging set"
 ```
-- **No CLI.** Stop and ask the user to install it with `npx screenleap@latest setup`. It also needs Google Chrome, Chromium, or Microsoft Edge.
+- **No CLI.** Stop and ask the user to install it with `npx screenleap@latest setup`, or with Homebrew, `brew install screenleap/tap/screenleap` and then `screenleap setup`. On a Mac without npm or Homebrew, they can download the installer from https://screenleap.com/download/cli/mac instead. It also needs Google Chrome, Chromium, or Microsoft Edge.
 - **No account.** A person at this computer needs none, on a local link, the default. A person elsewhere, with `-remote`, needs a Screenleap account on a paid plan, such as Screenleap for Agents at $15 a month for all their computers (https://www.screenleap.com/upgrade/AGENTS), which has no daily limit. Ask the user to run `screenleap login` once in their own terminal. It saves a sign-in token, never the password, and a running browser uses it from its next share on. A service with no terminal can set `SL_EMAIL` and `SL_PASSWD` in its environment instead, read when `open`, `view`, and `share screen` start, and when `share` starts a browser.
 - **Never handle the password.** Never ask for it in chat, put it on a command line, or run anything that prints it, such as `env`.
 - **Messaging is optional.** Set it up only when the person may be away from this screen ([messaging.md](messaging.md)).
@@ -131,12 +131,13 @@ screenleap share -remote -allow-hosts example.com -json              # anyone wi
 screenleap stop                                                               # when done showing
 ```
 
-**See the user's screen.** The user opens the link on this computer and picks a tab, window, or screen to share. It works only on this computer. Ask for one tab or window, not the whole screen. Each `screenshot` saves a fresh PNG for you to open with your file or image reading tool. Save pictures outside the project, so they never get committed, and delete them when done.
+**See the user's screen.** The user opens the link on any computer, with no sign-in, and picks a tab, window, or screen to share. It needs a signed-in account on a paid plan, as `-remote` does. The user's page doesn't show `-message`, so for a user away from this computer, add `-notify` to send it with the link. Ask for one tab or window, not the whole screen. Each `screenshot` saves a fresh PNG for you to open with your file or image reading tool. Save pictures outside the project, so they never get committed, and delete them when done.
 ```bash
-screenleap request-view -message "Show me the tab with the error"               # opens the link on this computer
+screenleap request-view -message "Show me the tab with the error"               # opens the link on this computer, or with -notify posts it
 screenleap screenshot -wait 2m -o "${TMPDIR:-/tmp}/shared.png"                # waits until they share, then saves a picture
 screenleap screenshot -o "${TMPDIR:-/tmp}/shared-2.png"                       # a new picture after they change something
 screenleap stop                                                               # end the view
+screenleap screenshot -wait 10m -o "${TMPDIR:-/tmp}/shared.png"               # waits up to 10 minutes for them to open it and share
 ```
 
 **Show the user an agent session or a browser.** `screenleap view <name>` opens it in this computer's browser, where the user can click and type. One on this computer needs no account or pairing. `screenleap list` shows the names. Never run `screenleap view` with no name yourself: it opens whatever has waited longest for the user, often another agent's share.

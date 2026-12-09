@@ -26,12 +26,19 @@ npx screenleap@latest setup
 
 This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap` and the skill to `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. Cursor also reads Claude Code's and Codex's skills, so it gets its own copy only when neither of those is installed. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
-Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to. `screenleap view` opens it in a tab you control, and `screenleap wait` prints `done` when you press Done:
+Or on a Mac or Linux with Homebrew:
+
+```bash
+brew install screenleap/tap/screenleap
+screenleap setup
+```
+
+`screenleap setup` adds the skill. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command.
+
+Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to, and opens it in a tab you control. The command prints `done` when you press Done:
 
 ```bash
 screenleap share hn https://news.ycombinator.com -control -message "Look around, then press Done"
-screenleap view hn
-screenleap wait hn
 ```
 
 Close that Chrome with `screenleap stop hn` when you're done. On a Mac, add the menu bar icon, also with no account:
@@ -40,7 +47,7 @@ Close that Chrome with `screenleap stop hn` when you're done. On a Mac, add the 
 screenleap menu install
 ```
 
-Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the installer.
+Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the npm installer.
 
 ## Let your agent set it up
 
@@ -70,14 +77,12 @@ Then tell me what each step printed. If you can't use the Screenleap skill yet, 
 
 ## Try it on your computer
 
-Each of these runs with no account. A share prints its link, `screenleap view` opens it in a tab here, and `screenleap wait` prints what you did, as your agent would see it. An ask opens its page here on its own and waits for your answer. You don't have to sign in to anything. Look around, type if you like, then press **Done** or send a reply. For a question, pick an answer and press **Answer**.
+Each of these runs with no account. A share or an ask opens its page in a tab here and waits, then prints what you did, as your agent would see it. You don't have to sign in to anything. Look around, type if you like, then press **Done** or send a reply. For a question, pick an answer and press **Answer**.
 
 **Your agent needs you to sign in to LinkedIn.** This starts a headless Chrome on LinkedIn's sign-in page and hands it to you:
 
 ```bash
 screenleap share linkedin https://www.linkedin.com/login -control -allow-hosts linkedin.com -message "Sign in to LinkedIn, then press Done"
-screenleap view linkedin
-screenleap wait linkedin
 ```
 
 **Your script already runs its own Chrome.** Attach to it, then hand it over:
@@ -87,8 +92,6 @@ screenleap wait linkedin
 sleep 2
 screenleap open mine -cdp http://127.0.0.1:9222
 screenleap share mine -control -message "Sign in to LinkedIn, then press Done"
-screenleap view mine
-screenleap wait mine
 ```
 
 On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. When you're done, `screenleap stop mine` lets go of that Chrome and leaves it open, and `kill %1` closes it.
@@ -106,8 +109,7 @@ with sync_playwright() as p:
     page.goto("https://github.com/notifications")
     if "/login" in page.url:
         r = sl("share", "pw", "-control", "-allow-hosts", "github.com", "-message", "Sign in to GitHub, then press Done")
-        print(r.stdout.strip() or r.stderr.strip())  # the link: open it, or run screenleap view pw
-        print(sl("wait", "pw").stdout.strip())  # done once you press Done
+        print(r.stdout.strip() or r.stderr.strip())  # opens it in a tab, then prints the link and done once you press Done
         page.goto("https://github.com/notifications")
     print(page.title())
 ```
@@ -139,7 +141,7 @@ EOF
 screenleap ask -message "Setting up Stripe for the new app" -questions questions.json
 ```
 
-**Your agent needs to see what you see.** You pick a tab, window, or screen to show it, and it saves a picture. This one works only on this computer:
+**Your agent needs to see what you see.** You open its link on any computer, pick a tab, window, or screen to show it, and it saves a picture. This one needs a [paid plan](https://www.screenleap.com/upgrade/AGENTS):
 
 ```bash
 screenleap request-view -message "Show me the tab with the error"
