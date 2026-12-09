@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/screenleap)](https://www.npmjs.com/package/screenleap) ![macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey) [![Skill and installer: Apache-2.0](https://img.shields.io/badge/skill%20%26%20installer-Apache--2.0-blue)](LICENSE)
 
-[Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [herdr](#see-your-agent-sessions-with-herdr) · [Linux](#on-linux) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [FAQ](#faq)
+[Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [herdr](#see-your-agent-sessions-with-herdr) · [Linux](#on-linux) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [Uninstall](#uninstall) · [FAQ](#faq)
 
 **Screenleap lets your AI agents finish jobs that need you, wherever you are.** Agents can do most of a job alone, but some steps need a person: a sign-in, a 2FA code, a CAPTCHA, or an OK before a payment. When your agent hits one, it hands you its browser. You do the step on your phone in seconds, and the agent finishes the job instead of sitting stuck until you happen to check. Its browser can stay headless the whole time, so no Chrome window pops up over your work or takes a screen another job needs.
 
@@ -57,7 +57,7 @@ Paste this into Claude Code, Codex, Gemini CLI, Pi, Cursor, or another coding ag
 Set up Screenleap for Agents on this computer:
 
 1. Run `npx screenleap@latest setup` to install the screenleap command and its agent skill. If your shell can't find screenleap afterwards, use the command path setup printed. Setup adds the skill for Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor. If you're another agent, add `--skill-dir <the folder you read skills from>`.
-2. On a Mac, run `screenleap menu install` to add the menu bar icon. Skip this on Windows and Linux.
+2. On a Mac or Windows, run `screenleap menu install` to add the menu bar or taskbar icon. Skip this on Linux.
 
 If your sandbox blocks a step, for example by blocking network access or writes outside this folder, ask me to let you run it outside the sandbox.
 
@@ -247,10 +247,10 @@ screenleap remote-access install
 On a Mac, a dialog says why it needs Screen Recording and Accessibility. Choose Continue, then turn on screenleap-service in each list System Settings shows.
 
 - **Why pay when Chrome Remote Desktop is free?** This screen sits in the same list as your agents' browsers and what waits for you, on screenleap.com and in your Mac's menu bar. Your agents can open it too, as the last bullet shows. And any phone browser opens it, with no app, VPN, or Google account.
-- **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked. On Windows and Linux you can watch it.
+- **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked, on a Mac or Windows. On Linux you can watch it.
 - **Nothing is sent until someone opens it.** The Mac shows a notification when a session starts. From the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar), you can end a session or take the screen off your list for an hour.
 - **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name.
-- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac, acts on it through its own browser tool, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
+- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac or Windows, acts on it through its own browser tool, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
   ```bash
   screenleap view mac-mini
   ```
@@ -268,7 +268,7 @@ This puts Screenleap's mark in your Mac's menu bar, starting at each login. It t
 - **This computer:** while `screenleap remote-access` runs, whether someone has this Mac's screen open. **Disconnect** ends their session, and **Pause for 1 hour** takes the screen off your list until the hour ends or you press **Resume**.
 - **Other computers:** your other computers that run `screenleap remote-access`.
 
-If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing one switches herdr to that agent's pane. It needs no account to list what waits on this Mac. Sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it. Mac only.
+If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing one switches herdr to that agent's pane. It needs no account to list what waits on this Mac. Sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it. On Windows, `menu install` puts the same menu in the taskbar's notification area.
 
 ## See your agent sessions with herdr
 
@@ -337,6 +337,7 @@ Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) a
 | Watch an agent's browser from anywhere, phone on cellular included | free account: 40 minutes a day | ✓ no limit |
 | Do the step from anywhere: type, click, press Done | | ✓ |
 | Questions and approvals that open anywhere (`ask -remote`) | free account: 20 a month | ✓ no limit |
+| Your agent sees a tab or screen you show it, from any computer (`request-view`) | | ✓ |
 | This machine's whole screen from anywhere (`screenleap remote-access`) | free account: watch, 40 minutes a day | ✓ control on a Mac, watch on Windows and Linux |
 | Alert with the link in Telegram, Slack, Discord, Teams, or a webhook | ✓ link opens only on this computer | ✓ opens on your phone |
 | Done, or a reply in your own words, for the agent | ✓ | ✓ |
@@ -379,6 +380,21 @@ lsof -nP -i -a -c screenleap
 - **Links expire.** A share ends when you press Done, answer, or send a reply, when the page reaches the one the agent waits for with `-until-url`, 5 minutes after you leave the page while in control, or at its time limit (an hour unless the agent sets another with `-timeout`), and its link stops working. An ask ends once you answer or at its time limit (a day unless the agent sets another). It also ends when the agent that asked stops, unless it came from Claude Code or from an agent that gave its session id with `-session`.
 - **The agent is told to stay out of the browser.** While you have control, the skill tells the agent not to act in the browser or read what you type, and never to put a password or code in its message.
 - **Codes stay in the page.** Every box for the agent turns away a code, and the skill tells the agent never to type one from a reply, so you enter codes in the real page, where you see the site's address.
+
+## Uninstall
+
+```bash
+screenleap uninstall
+```
+
+This stops every Screenleap process and removes remote access, the menu bar or taskbar icon, the agent skill, the saved sign-in, and the `screenleap` command when npm or `screenleap.pkg` installed it. It asks first. `-dry-run` lists what it would remove, and `-yes` skips the question. `npx screenleap@latest uninstall` is not the same: it removes only the command and the skill that setup installed, and leaves remote access running.
+
+- **Homebrew:** run `brew uninstall screenleap` afterwards. Homebrew's copy stays until you do.
+- **The Screenleap Remote app on a Mac:** run its own copy, then drag the app to the Trash:
+  ```bash
+  "/Applications/Screenleap Remote.app/Contents/MacOS/screenleap" uninstall
+  ```
+- **Only the menu bar or taskbar icon:** `screenleap menu uninstall`. **Only remote access:** `screenleap remote-access uninstall`.
 
 ## FAQ
 
