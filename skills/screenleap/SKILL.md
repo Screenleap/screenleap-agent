@@ -163,7 +163,7 @@ while url=$(screenleap status agent-split-view-browser-session | python3 -I -c '
 **Share this computer's whole screen.** It shares through Screenleap and needs the account. It shows everything on that display, so start one only when the user asks for it. It takes no `-notify`, so send the link yourself. `share screen` works like a remote browser share: it returns with the link, and `status`, `wait`, `screenshot`, and `stop` work on it with no name while your browser shares nothing. It runs apart from your browser, under a name of its own, so both can run. Running it again prints the running share's link, or replaces the share when `-control`, `-allow-apps`, or `-broadcast` differs or either one asks. For a second screen share, give it a name, as in `screenleap share screen desktop`, and put that name after `wait` and `stop`.
 - With `-control`, the person controls this Mac's real mouse and keyboard, and every app on it, so use it only when the task needs something outside the browser, such as a macOS dialog. Add `-allow-apps` with the bundle ids of the apps the task needs, such as `com.apple.UserNotificationCenter` for a macOS alert, so the person's clicks and keys reach nothing else.
 - On a Mac it needs the Screen Recording permission, and Accessibility for control. Without one, the share ends at once with an error naming it.
-- When the user wants to use this Mac themselves, such as from their phone, leave out `-message`. Its box covers part of their screen, and its Done button ends the share. Without it, the share runs until `stop`, and the link works again after they close it. With `-message`, it ends after 30 minutes unless `-timeout` says otherwise.
+- When the user wants to use this Mac themselves, such as from their phone, leave out `-message`. Its box covers part of their screen, and its Done button ends the share. Without it, the share runs until `stop`, and the link works again after they close it. With `-message`, it ends after 30 minutes unless `-timeout` says otherwise, or once your session ends.
 ```bash
 screenleap share screen -list                                                 # list the displays
 screenleap share screen -control -message "Allow the dialog, then press Done" -json
@@ -183,7 +183,7 @@ The results, which a `share` or `ask` that waits prints too:
 - **`reply`.** The person wrote to you instead, such as "Use the work account" or why they can't do it. Read the text on the next line, or in `reply` with `-json`, act on it, and start a new share if you still need them.
 - **`failed`.** The person pressed Can't do it, shown with `-reply=false`. Ask the user what to do instead.
 - **`answered`.** The person answered an ask, or a share's `-choice`, `-approve`, or `-questions`.
-- **`left`, `timeout`, or `stopped`.** The person in control was gone 5 minutes (or a screen share's `-left-after`), time ran out, or `stop` ran.
+- **`left`, `timeout`, or `stopped`.** The person in control was gone 5 minutes (or a screen share's `-left-after`), time ran out, or `stop` ran or your session ended.
 - **`no-plan` or `daily-limit`.** A local share's hourly check found the account can no longer share, or the account's plan used today's sharing through Screenleap's servers.
 
 They exit 0 only for `done` and `answered`.

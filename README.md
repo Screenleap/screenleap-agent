@@ -10,9 +10,9 @@
 
 **Watch it:** [at your desk](https://screenleap.github.io/screenleap-agent/desk.mp4), where the agent's browser opens in front of you, or [from your phone](https://screenleap.github.io/screenleap-agent/phone.mp4).
 
-**On the same computer: free, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. On a Mac, the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar) also shows a count of the agents waiting for you, and one click opens one. On Linux or Windows, `screenleap list` shows what waits for you and `screenleap view` opens it in a tab, or `-notify` posts the link to your chat. The stream never leaves the machine.
+**On the same computer: free, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. On a Mac or Windows, the [menu bar or taskbar icon](#see-what-waits-for-you-in-your-macs-menu-bar) also shows a count of the agents waiting for you, and one click opens one. On Linux, `screenleap list` shows what waits for you and `screenleap view` opens it in a tab, or `-notify` posts the link to your chat. The stream never leaves the machine.
 
-**Away from your desk: [$15 a month](#price) for all your computers, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, with control on a Mac and watching on Windows and Linux.
+**Away from your desk: [$15 a month](#price) for all your computers, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, with control on a Mac or Windows and watching on Linux.
 
 **When the agent only needs a decision,** such as which account to use or whether to send a draft, it asks, and you answer at your desk or on your phone.
 
@@ -41,7 +41,7 @@ Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to
 screenleap share hn https://news.ycombinator.com -control -message "Look around, then press Done"
 ```
 
-Close that Chrome with `screenleap stop hn` when you're done. On a Mac, add the menu bar icon, also with no account:
+Close that Chrome with `screenleap stop hn` when you're done. On a Mac or Windows, add the menu bar or taskbar icon, also with no account:
 
 ```bash
 screenleap menu install
@@ -71,7 +71,7 @@ Then tell me what each step printed. If you can't use the Screenleap skill yet, 
    ```bash
    screenleap share -control -allow-hosts github.com -message "Sign in to GitHub, then press Done"
    ```
-   and waits for you. The agent's browser opens in a tab here. If you close it, on a Mac the agent's browser is under **Needs you** in the menu bar icon. Elsewhere, `screenleap list` shows it, and `screenleap view <name>` opens it.
+   and waits for you. The agent's browser opens in a tab here. If you close it, on a Mac or Windows the agent's browser is under **Needs you** in the menu bar or taskbar icon. On Linux, `screenleap list` shows it, and `screenleap view <name>` opens it.
 3. **Take over.** You see the agent's browser and control it, as with Screen Sharing. Sign in, then press **Done**.
 4. **The agent finishes the job** as soon as you press Done, or as soon as the page shows you're signed in when the agent waits for that page with `-until-url`. If you can't, or it should do something else, say so in the reply box, and the agent gets your words.
 
@@ -238,7 +238,7 @@ A `-remote` link keeps working while the agent's machine sleeps or drops offline
 
 ## Open the whole screen from anywhere
 
-This keeps the machine's whole screen on your Agents page at screenleap.com/agents, starting at each login. A free account can watch it, 40 minutes a day. With the [$15 plan](https://www.screenleap.com/upgrade/AGENTS), you can control it:
+This keeps the machine's whole screen on your Agents page at screenleap.com/agents, starting at each login. A free account controls one Mac or Windows computer and watches its others, 40 minutes a day. With the [$15 plan](https://www.screenleap.com/upgrade/AGENTS), you can control every one:
 
 ```bash
 screenleap remote-access install
@@ -306,7 +306,7 @@ Windows lists no agent sessions.
 Everything above works on Linux except these:
 
 - **No menu bar icon.** `screenleap list` shows what waits for you, and `screenleap view <name>` opens it in a tab.
-- **The whole screen only shows.** People can watch a Linux screen through `remote-access` or `share screen`, but not click or type in it. So `share screen -control`, `-allow-apps`, and `-full-resolution` are Mac only, and so are questions beside the screen (`-choice`, `-approve`, `-questions`). Ask with `screenleap ask -image` and a picture of the screen instead.
+- **The whole screen only shows.** People can watch a Linux screen through `remote-access` or `share screen`, but not click or type in it. So `share screen -control` and questions beside the screen (`-choice`, `-approve`, `-questions`) work only on a Mac or Windows, and `-allow-apps` and `-full-resolution` only on a Mac. Ask with `screenleap ask -image` and a picture of the screen instead.
 - **The screen needs X11.** `share screen` and `remote-access` show the X11 display, so run them from your desktop session. A desktop running Wayland shows viewers a black or frozen screen, so log in to an X11 (Xorg) session to share it.
 - **Remote access needs systemd.** `remote-access install` adds a systemd user service, which stops when you log out. Run `loginctl enable-linger` to keep it running and start it when the computer starts.
 - **Pairing a phone with your agent sessions** uses `screenleap remote-access pair`, which you run yourself in a terminal, in place of the menu bar.
@@ -333,12 +333,12 @@ Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) a
 | | Free | From anywhere: $15 a month for all your computers |
 |---|---|---|
 | Link opens on this computer | ✓ no account needed | ✓ |
-| Menu bar icon with a count of what waits for you (Mac) | ✓ no account needed | ✓ |
+| Menu bar or taskbar icon with a count of what waits for you (Mac and Windows) | ✓ no account needed | ✓ |
 | Watch an agent's browser from anywhere, phone on cellular included | free account: 40 minutes a day | ✓ no limit |
 | Do the step from anywhere: type, click, press Done | | ✓ |
 | Questions and approvals that open anywhere (`ask -remote`) | free account: 20 a month | ✓ no limit |
 | Your agent sees a tab or screen you show it, from any computer (`request-view`) | | ✓ |
-| This machine's whole screen from anywhere (`screenleap remote-access`) | free account: watch, 40 minutes a day | ✓ control on a Mac, watch on Windows and Linux |
+| This machine's whole screen from anywhere (`screenleap remote-access`) | free account: control one Mac or Windows computer and watch the rest, 40 minutes a day | ✓ control on a Mac or Windows, watch on Linux |
 | Alert with the link in Telegram, Slack, Discord, Teams, or a webhook | ✓ link opens only on this computer | ✓ opens on your phone |
 | Done, or a reply in your own words, for the agent | ✓ | ✓ |
 | Questions and approvals (`screenleap ask`) | ✓ | ✓ |
@@ -377,7 +377,7 @@ lsof -nP -i -a -c screenleap
 - **On this computer,** the link carries a random secret and is served by the program itself on 127.0.0.1, so the screen and your typing never leave your machine.
 - **From anywhere,** a link to take over the browser opens only for you. Either you're signed in to your Screenleap account, or you use a one-person link whose key sits after the `#`. That part of a link never reaches a server, a log, or a chat app's link preview, and the page removes it from the address once read. The skill tells the agent to send that link only in a private chat with you, never in a channel or group.
 - **A question's link carries such a key too,** so anyone who has it can answer, and `-notify` posts it to your chat even when that's a channel. An ask's pictures pass through Screenleap's servers, which keep them only until the ask ends.
-- **Links expire.** A share ends when you press Done, answer, or send a reply, when the page reaches the one the agent waits for with `-until-url`, 5 minutes after you leave the page while in control, or at its time limit (an hour unless the agent sets another with `-timeout`), and its link stops working. An ask ends once you answer or at its time limit (a day unless the agent sets another). It also ends when the agent that asked stops, unless it came from Claude Code or from an agent that gave its session id with `-session`.
+- **Links expire.** A share ends when you press Done, answer, or send a reply, when the page reaches the one the agent waits for with `-until-url`, 5 minutes after you leave the page while in control, or at its time limit (an hour unless the agent sets another with `-timeout`), or, for a share you control, when the agent that started it stops without giving its session id with `-session`, and its link stops working. An ask ends once you answer or at its time limit (a day unless the agent sets another). It also ends when the agent that asked stops, unless it came from Claude Code or from an agent that gave its session id with `-session`.
 - **The agent is told to stay out of the browser.** While you have control, the skill tells the agent not to act in the browser or read what you type, and never to put a password or code in its message.
 - **Codes stay in the page.** Every box for the agent turns away a code, and the skill tells the agent never to type one from a reply, so you enter codes in the real page, where you see the site's address.
 

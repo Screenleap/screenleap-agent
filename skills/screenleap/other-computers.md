@@ -4,7 +4,7 @@ Read this only when the user asks for work on another of their computers, or to 
 
 ## Use another of the user's computers
 
-Only when the user asks for work on another of their computers, such as "save the report on the Mac mini". That computer must run `screenleap remote-access install` under the account signed in here. You act as a person who opened it on screenleap.com would, with its real mouse and keyboard on a Mac. On Windows and Linux its screen only shows, and a locked Windows 11 screen shows its lock screen.
+Only when the user asks for work on another of their computers, such as "save the report on the Mac mini". That computer must run `screenleap remote-access install` under the account signed in here. You act as a person who opened it on screenleap.com would, with its real mouse and keyboard on a Mac or Windows. On Linux its screen only shows. A locked Windows 11 screen shows its lock screen.
 ```bash
 screenleap view -control mac-mini -json                                       # by network name, label, or id; a wrong name gets the list's names
 screenleap screenshot mac-mini -o "${TMPDIR:-/tmp}/mac-mini.png"
@@ -17,7 +17,7 @@ Put the computer's name first in each command for it, as above, since with no na
 - **Act over CDP.** Connect your browser tool to the `cdpUrl` that `view -control -json` prints, and click, scroll, drag, and type on the page it opened, never in a new tab. A screenshot's pixel x,y is the page point `computer.left`+x, `computer.top`+y.
 - **Look before and after each step.** Take a screenshot, find the spot, act, wait a second, then take another to check what happened.
 - **Click the field before typing.** Typing goes to whatever has the keyboard there. Type at most 30 keys a second, such as with a 30 ms delay between keys, since Screenleap drops input that arrives faster. A Cmd+V key press pastes nothing, so type the text.
-- **On Windows,** shortcuts use Ctrl, and Cmd is sent as Ctrl. While a window run as administrator, such as Task Manager, is in front, none of your clicks or keys arrive, anywhere, unless the user ran `screenleap remote-access install -admin` there, and User Account Control and sign-in prompts take none and don't show. When a screenshot shows nothing changed after a step, tell the user to switch windows or do it at the computer.
+- **On Windows,** shortcuts use Ctrl, and Cmd is sent as Ctrl. While a window run as administrator, such as Task Manager, is in front, none of your clicks or keys arrive, anywhere, unless that PC's remote access has its administrator service, which `screenleap remote-access install` adds once someone at the PC allows Windows' prompt, and User Account Control and sign-in prompts take none and don't show. When a screenshot shows nothing changed after a step, tell the user to switch windows or do it at the computer.
 - **Never type a password or code into it.** Leave those to the user there.
 - **Stop when done.** The screen also closes after 10 minutes without a `screenleap` command, such as a screenshot, and the next one opens it again. Input over CDP doesn't count.
 - **The account logs it.** Each open, by you or anyone, shows in the account's Access log at https://www.screenleap.com/agents/access with its IP address, place, and app, and each computer's `lastAccess` in `screenleap list -json` gives the latest. When the user asks who opened a computer, send them that page.
