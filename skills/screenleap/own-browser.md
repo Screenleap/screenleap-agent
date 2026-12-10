@@ -19,17 +19,13 @@ const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: 
 Then hand it off:
 ```bash
 screenleap open -cdp http://127.0.0.1:<port>
-screenleap share -control -message "Sign in, then press Done" -wait -json   # waits; keep using the same Playwright page after done
+screenleap share -control -message "Sign in, then press Done" -json   # waits; keep using the same Playwright page after done
 ```
 - Without those options, `navigator.webdriver` is true and the user agent says "HeadlessChrome", and some sign-in pages refuse. The user agent fix is needed only in headless mode. Close the probe page as shown, since the share follows the newest page.
 - The share shows each page at its context's viewport, so `-size` and `-headed` don't apply. It follows the newest page in any context.
 - `screenleap stop` lets go of Playwright's browser and leaves it and its pages open, so keep using the same page objects after a share.
 - Chromium only, not Playwright's Firefox or WebKit.
 - A page that asks for a passkey here waits for Chrome's own dialog, which the share never shows, until the page reloads. Use `screenleap open` for sites that sign in with passkeys.
-
-## When the person only watches
-
-`screenleap list` and `screenleap view` find a Chrome an agent started with a debugging port on their own, as `cdp-<port>`, and its agent session's page shows it beside the session. Where `remote-access` runs, the account's Agents page lists it too. So `open -cdp` isn't needed for the person to watch. It is needed to hand the browser over with `share` and `wait`. Playwright's default pipe launch has no port, so launch it as above.
 
 ## Other ways to open a debugging port
 

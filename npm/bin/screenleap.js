@@ -418,8 +418,6 @@ function installSkill(argv) {
 function main() {
   const args = process.argv.slice(2);
   const commands = { setup, install: setup, uninstall, "install-skill": installSkill };
-  const ranByNpx = __dirname.split(path.sep).includes("_npx");
-  if (args[0] === "uninstall" && !ranByNpx) delete commands.uninstall;
   if (commands[args[0]]) process.exit(commands[args[0]](args.slice(1)));
 
   const result = spawnSync(packagedBinary(), args, { stdio: "inherit" });
