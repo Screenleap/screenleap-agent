@@ -301,6 +301,8 @@ herdr adds these:
 
 Windows lists no agent sessions.
 
+A session's page loads older lines when you scroll to the top. Claude Code's full-screen mode keeps no older lines in the terminal, so its sessions can't scroll back. To turn it off, run `/tui default` in Claude Code, then start a new session.
+
 ## On Linux
 
 Everything above works on Linux except these:
