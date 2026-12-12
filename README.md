@@ -35,7 +35,7 @@ brew install screenleap/tap/screenleap
 screenleap setup
 ```
 
-`screenleap setup` adds the skill. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command.
+`screenleap setup` adds the skill, and the screenleap MCP tools, which hand your agent a screenshot with each click so a step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command.
 
 Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to, and prints a link that opens it in a tab you control. Open the link, and the command prints `done` when you press Done:
 
@@ -43,7 +43,7 @@ Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to
 screenleap share hn https://news.ycombinator.com -message "Look around, then press Done" -wait
 ```
 
-Close that Chrome with `screenleap stop hn` when you're done. On a Mac or Windows, add the menu bar or taskbar icon, also with no account:
+Close that Chrome with `screenleap close hn` when you're done. On a Mac or Windows, add the menu bar or taskbar icon, also with no account:
 
 ```bash
 screenleap menu install
@@ -58,8 +58,9 @@ Paste this into Claude Code, Codex, Gemini CLI, Pi, Cursor, or another coding ag
 ```text
 Set up Screenleap for Agents on this computer:
 
-1. Run `npx screenleap@latest setup` to install the screenleap command and its agent skill. If your shell can't find screenleap afterwards, use the command path setup printed. Setup adds the skill for Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor. If you're another agent, add `--skill-dir <the folder you read skills from>`.
+1. Run `npx screenleap@latest setup` to install the screenleap command and its agent skill. If your shell can't find screenleap afterwards, use the command path setup printed. Setup adds the skill and the screenleap MCP tools for Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor, and the tools show up in your next session. If you're another agent, add `--skill-dir <the folder you read skills from>`.
 2. On a Mac or Windows, run `screenleap menu install` to add the menu bar or taskbar icon. Skip this on Linux.
+3. If setup mentioned herdr, ask me whether I want to see and type into my agent sessions in a tab or on my phone. If I do, give me the steps at the link it printed. Don't install herdr yourself, since I start my agents inside it.
 
 If your sandbox blocks a step, for example by blocking network access or writes outside this folder, ask me to let you run it outside the sandbox.
 
@@ -96,7 +97,7 @@ screenleap open mine -cdp http://127.0.0.1:9222
 screenleap share mine -message "Sign in to LinkedIn, then press Done" -wait
 ```
 
-On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. When you're done, `screenleap stop mine` lets go of that Chrome and leaves it open, and `kill %1` closes it.
+On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. When you're done, `screenleap close mine` lets go of that Chrome and leaves it open, and `kill %1` closes it.
 
 **Your Playwright script hits a sign-in.** It drives the Chrome that `screenleap open` starts, and hands it to you only on the sign-in page:
 
@@ -155,7 +156,7 @@ screenleap list
 screenleap view my-feature   # an agent session with its browser beside it, or a browser alone
 ```
 
-Each agent's Chrome closes on its own once every agent that used it has ended. `screenleap stop -all` ends every one on this computer.
+Each agent's Chrome closes on its own once every agent that used it has ended. `screenleap close -all` ends every one on this computer.
 
 ## Get the link on your phone
 
@@ -250,8 +251,8 @@ On a Mac, a dialog says why it needs Screen Recording and Accessibility. Choose 
 
 - **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked, on a Mac or Windows. On Linux you can watch it.
 - **Nothing is sent until someone opens it.** The Mac shows a notification when a session starts. From the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar), you can end a session or take the screen off your list for an hour.
-- **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name.
-- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac or Windows, acts on it through its own browser tool, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
+- **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name. An agent on the same Mac can't control its terminals and code editors unless you install with `-allow-apps all`.
+- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac or Windows, acts on it with `screenleap move`, `click`, `type`, and `scroll`, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
   ```bash
   screenleap view mac-mini
   ```

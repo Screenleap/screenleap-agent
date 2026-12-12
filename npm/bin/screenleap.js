@@ -3,7 +3,7 @@
 // agent skill in one step; every other command runs the program, which npm installed from the matching
 // @screenleap/<os>-<arch> package.
 //
-//   setup [--skill-dir <folder>] [--no-skill]   install the program and the skill (run again to update)
+//   setup [--skill-dir <folder>] [--no-skill]   install the program, the skill, and the MCP server (run again to update)
 //   uninstall                                   remove what setup installed
 //   install-skill [folder]                      install only the skill
 "use strict";
@@ -37,6 +37,10 @@ const SKILL_HOMES = [
 const CURSOR_ALSO_READS = [".claude", ".codex"];
 const AGENT_NAMES = "Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor";
 const AGENT_FOLDERS = "~/.claude, ~/.codex, ~/.openclaw, ~/.gemini, ~/.pi, or ~/.cursor";
+// Matches herdrHint in skillsetup.go, which `screenleap setup` prints.
+const HERDR_HINT =
+  "To also see and type into your agent sessions, in a tab or on your phone, run your agents in herdr:\n" +
+  "  https://github.com/Screenleap/screenleap-agent#see-your-agent-sessions-with-herdr";
 
 // Where setup keeps the program, outside npx's cache, which npm may clear. Not ~/.screenleap: that is the Mac app's
 // settings file.
@@ -280,7 +284,7 @@ function setup(argv) {
     console.log(
       "Usage: npx screenleap@latest setup [--skill-dir <folder>] [--no-skill]\n\n" +
         "Installs the screenleap program for this computer and a `screenleap` command, and adds the\n" +
-        `screenleap skill to ${AGENT_NAMES} where they're installed. Run it again to update.\n` +
+        `screenleap skill and MCP server to ${AGENT_NAMES} where they're installed. Run it again to update.\n` +
         "--skill-dir puts the skill in that folder instead. Undo it with: npx screenleap@latest uninstall"
     );
     return 0;
@@ -314,6 +318,10 @@ function setup(argv) {
     return 1;
   }
   console.log(`  version  ${version.stdout.trim()}`);
+  if (!args.noSkill && !args.dir) {
+    const mcp = spawnSync(programPath(), ["setup", "-mcp-only", "add"], { encoding: "utf8" });
+    for (const line of `${mcp.stdout || ""}${mcp.stderr || ""}`.trim().split("\n").filter(Boolean)) console.log(`  mcp      ${line}`);
+  }
   console.log("");
   if (!args.noSkill && skillCount === 0) {
     console.log(
@@ -340,6 +348,8 @@ function setup(argv) {
       "To open it from your phone or anywhere else, sign in once:\n" +
       "  screenleap login"
   );
+  const herdrFound = (process.env.PATH || "").split(path.delimiter).some((dir) => dir && fs.existsSync(path.join(dir, "herdr")));
+  if (!isWindows && !herdrFound) console.log(`\n${HERDR_HINT}`);
   return 0;
 }
 
@@ -353,6 +363,11 @@ function uninstall(argv) {
     return 0;
   }
   const removed = [];
+  if (fs.existsSync(programPath())) {
+    const mcp = spawnSync(programPath(), ["setup", "-mcp-only", "remove"], { encoding: "utf8" });
+    for (const line of (mcp.stdout || "").trim().split("\n").filter(Boolean)) removed.push(line.replace(/^Removed /, ""));
+    if (mcp.status !== 0) console.error(`screenleap: ${(mcp.stderr || mcp.error || "").toString().trim()}`);
+  }
   for (const dir of isWindows ? [] : [linkDir(), "/opt/homebrew/bin", "/usr/local/bin"]) {
     const file = path.join(dir, "screenleap");
     if (isOurLink(file)) {

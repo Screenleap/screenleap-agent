@@ -23,7 +23,7 @@ screenleap share -message "Sign in, then press Done" -wait -json   # waits; keep
 ```
 - Without those options, `navigator.webdriver` is true and the user agent says "HeadlessChrome", and some sign-in pages refuse. The user agent fix is needed only in headless mode. Close the probe page as shown, since the share follows the newest page.
 - The share shows each page at its context's viewport, so `-size` and `-headed` don't apply. It follows the newest page in any context.
-- `screenleap stop` lets go of Playwright's browser and leaves it and its pages open, so keep using the same page objects after a share.
+- `screenleap stop` ends the share, and `screenleap close` lets go of Playwright's browser and leaves it and its pages open, so keep using the same page objects after a share.
 - Chromium only, not Playwright's Firefox or WebKit.
 - A page that asks for a passkey here waits for Chrome's own dialog, which the share never shows, until the page reloads. Use `screenleap open` for sites that sign in with passkeys.
 
