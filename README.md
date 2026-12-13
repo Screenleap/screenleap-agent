@@ -284,7 +284,7 @@ This puts Screenleap's mark in your Mac's menu bar, starting at each login. It t
 - **This computer:** while `screenleap remote-access` runs, whether someone has this Mac's screen open. **Disconnect** ends their session, and **Pause for 1 hour** takes the screen off your list until the hour ends or you press **Resume**.
 - **Other computers:** your other computers that run `screenleap remote-access`.
 
-If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing one switches herdr to that agent's pane. It needs no account to list what waits on this Mac. Sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it. On Windows, `menu install` puts the same menu in the taskbar's notification area.
+Each choice opens in the same tab, unless you're still using that tab for a handoff or question. If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing a browser opens its agent session with the browser beside it. It needs no account to list what waits on this Mac. Sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it. On Windows, `menu install` puts the same menu in the taskbar's notification area.
 
 ## See your agent sessions with herdr
 
