@@ -279,8 +279,9 @@ screenleap menu install
 
 This puts Screenleap's mark in your Mac's menu bar, starting at each login. It turns green with a count while a handoff or question waits for you, so you see a stuck agent without opening a page. It turns orange while someone controls this Mac's screen. Click it to see:
 
-- **Needs you:** each handoff and question, oldest first, with how long it has waited. Choose one to open it.
+- **Needs you:** each handoff and question, oldest first. Choose one to open it.
 - **Agent browsers:** each of your agents' browsers. Choose one to watch what it's doing.
+- **Agent sessions:** each agent session in [herdr](#see-your-agent-sessions-with-herdr) on your computers that run `screenleap remote-access`, grouped by workspace, with each one's status and when its agent last worked. Choose one to open it.
 - **This computer:** while `screenleap remote-access` runs, whether someone has this Mac's screen open. **Disconnect** ends their session, and **Pause for 1 hour** takes the screen off your list until the hour ends or you press **Resume**.
 - **Other computers:** your other computers that run `screenleap remote-access`.
 
@@ -313,7 +314,7 @@ herdr adds these:
 - **`screenleap view <session>`** opens an agent session in a tab, with its browser beside it. It's free and needs no account.
 - **Your agent sessions on your phone.** With `screenleap remote-access` on the [$15 plan](#price), your Agents page on screenleap.com lists each session to read and type into, end-to-end encrypted. Link your phone once from the menu bar, or with `screenleap remote-access pair` on Linux.
 - **An alert on your iPhone when an agent waits,** with `screenleap remote-access alert` run in the agent's pane.
-- **The menu bar icon switches herdr to an agent's pane** when you choose its browser or request.
+- **The menu bar icon lists your agent sessions,** and opens an agent's browser beside its session.
 
 Windows lists no agent sessions.
 

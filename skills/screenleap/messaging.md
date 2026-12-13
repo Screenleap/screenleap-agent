@@ -6,9 +6,9 @@ When `SL_NOTIFY` holds a webhook, `share`, `request-view`, and `ask` with `-noti
 
 A person away from this computer needs an account signed in on a paid plan, so the share's JSON shows `"access":"remote"`. Send the link yourself, or post it with `-notify`:
 ```bash
-screenleap share -allow-hosts github.com -timeout 1h -message "Sign in to GitHub, then press Done" -json   # then send the link yourself
+screenleap share -timeout 1h -message "Sign in to GitHub, then press Done" -json   # then send the link yourself
 screenleap wait
-screenleap share -allow-hosts github.com -timeout 1h -message "Sign in to GitHub, then press Done" -notify -wait -json   # or post it, then wait
+screenleap share -timeout 1h -message "Sign in to GitHub, then press Done" -notify -wait -json   # or post it, then wait
 ```
 - **Give them time.** A person reading a message may take a while, so pass a longer `-timeout`, such as `1h`.
 - **Write a message that stands alone.** In your own message, say what to do, give the link, and say when it ends. Name the site, such as "Sign in to GitHub", not just "help me". With `-notify`, `-message` is the post's first line, so write it the same way.

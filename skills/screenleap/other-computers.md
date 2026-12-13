@@ -47,7 +47,7 @@ Put the computer's name first in each command for it, as above, since with no na
 
 ## herdr, for agent sessions
 
-Agent sessions exist only for agents running in herdr (https://herdr.dev) on a Mac or Linux. `screenleap view <session>`, `list`'s `sessions`, Agent sessions on the Agents page and in the iPhone and Android apps, pairing, `remote-access alert`, and the menu bar icon's opening of an agent's session beside its browser all need it. When the user wants one of these and `screenleap list -json` has no `sessions`, check `command -v herdr`. If it prints a path, herdr isn't running, so tell the user to run `herdr` in a terminal and start each agent in one of its panes. If it prints nothing, tell them to install it themselves, since it changes how they run their agents:
+Agent sessions exist only for agents running in herdr (https://herdr.dev) on a Mac or Linux. `screenleap view <session>`, `list`'s `sessions`, Agent sessions on the Agents page and in the iPhone and Android apps, pairing, `remote-access alert`, and the menu bar icon's Agent sessions and its opening of a browser beside its session all need it. When the user wants one of these and `screenleap list -json` has no `sessions`, check `command -v herdr`. If it prints a path, herdr isn't running, so tell the user to run `herdr` in a terminal and start each agent in one of its panes. If it prints nothing, tell them to install it themselves, since it changes how they run their agents:
 ```bash
 brew install herdr                                 # on a Mac with Homebrew
 curl -fsSL https://herdr.dev/install.sh | sh       # on a Mac or Linux without Homebrew
@@ -62,4 +62,4 @@ To link a phone or browser to this computer's agent sessions, tell the user to c
 
 ## The menu bar or taskbar icon
 
-Run `screenleap menu install` only when the user asks for Screenleap in their Mac's menu bar or their Windows taskbar. On Windows, run it from the desktop session or over SSH while the user is signed in at the PC, since Windows shows the icon only there. It needs no sign-in, and shows what waits for them on this computer. Once signed in, it also opens the account's agent browsers and screens.
+Run `screenleap menu install` only when the user asks for Screenleap in their Mac's menu bar or their Windows taskbar. On Windows, run it from the desktop session or over SSH while the user is signed in at the PC, since Windows shows the icon only there. It needs no sign-in, and shows what waits for them on this computer. Once signed in, it also opens the account's agent browsers, agent sessions, and screens.
