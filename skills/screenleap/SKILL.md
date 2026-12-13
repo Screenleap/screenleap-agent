@@ -131,7 +131,7 @@ screenleap share -message "Please solve the CAPTCHA, then press Done" -wait -jso
 - **Answered elsewhere.** If the person answers some other way, such as in your chat, close the ask at once with `stop <id> -reason`, so the page they may still have open says it's closed and why.
 ```bash
 screenleap ask -message "Which account should I use for GitHub?" -choice work,personal -wait -json  # waits, then {"result":"answered","choice":"work"}, or "answers" keyed by question for -questions
-screenleap ask -questions - -wait -json < questions.json               # {"questions":[{"question","header","options":[{"label","description"}],"multiSelect"}]}
+screenleap ask -questions - -wait -json < questions.json               # your AskUserQuestion input as is: choice, text, and number questions
 screenleap ask -message "Post this chart?" -image "${TMPDIR:-/tmp}/chart.png" -approve -json
 screenleap wait <id> -json                                              # the ask's answer
 screenleap answer <id> -json                                            # once resumed: the answer, or "open" while nobody has answered
