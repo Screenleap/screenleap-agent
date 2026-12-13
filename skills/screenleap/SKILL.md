@@ -170,10 +170,10 @@ screenleap screenshot -o "${TMPDIR:-/tmp}/shared-2.png"                       # 
 screenleap stop                                                               # end the view
 ```
 
-**Show the user an agent session or a browser.** `screenleap view <name>` prints its link, which opens in this computer's browser, where the user can click and type. A `view` you run opens no tab, so give the user the link, and a `view` they run opens it. One on this computer needs no account or pairing. `screenleap list` shows the names. Never run `screenleap view` with no name yourself: it opens whatever has waited longest for the user, often another agent's share, or with nothing waiting, another agent's session.
+**Show the user an agent session or a browser.** `screenleap view <name>` prints its link, which opens in this computer's browser, where the user can click and type. A `view` you run opens no tab, so give the user the link, and a `view` they run opens it. One on this computer needs no account or linking. `screenleap list` shows the names. Never run `screenleap view` with no name yourself: it opens whatever has waited longest for the user, often another agent's share, or with nothing waiting, another agent's session.
 - **An agent session in herdr.** Name it by its agent's own session id, such as your own `CLAUDE_CODE_SESSION_ID` or a Codex session's id, or its name in herdr's sidebar, after its workspace and a colon when names repeat, as in `my-app:my-feature`. Run it in the background, since it runs until no tab has had it open for 30 seconds. A browser you started from that session shows beside it, where the user can click and type at any time, so check the page before acting after they had it open.
 - **A browser alone.** Name it, or give your `CLAUDE_CODE_SESSION_ID` or `CODEX_THREAD_ID` for yours outside herdr. It opens the browser and returns.
-- **A session on another of the account's computers.** Name it as `<computer>:<session>`. It opens on the account's Agents page in this computer's browser, which shows it once the user is signed in and paired with that computer.
+- **A session on another of the account's computers.** Name it as `<computer>:<session>`. It opens on the account's Agents page in this computer's browser, which shows it once the user is signed in and linked to that computer.
 
 **Connect to a browser the user shared or opened.** The user may share or open a session's browser themselves, then ask you to connect to it, such as "connect to it and tell me when I go to the login page":
 ```bash

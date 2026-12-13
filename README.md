@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/screenleap)](https://www.npmjs.com/package/screenleap) ![macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey) [![Skill and installer: Apache-2.0](https://img.shields.io/badge/skill%20%26%20installer-Apache--2.0-blue)](LICENSE)
 
-[Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-macs-menu-bar) · [herdr](#see-your-agent-sessions-with-herdr) · [Linux](#on-linux) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [Uninstall](#uninstall) · [FAQ](#faq)
+[Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar](#see-what-waits-for-you-in-your-menu-bar-or-taskbar) · [herdr](#see-your-agent-sessions-with-herdr) · [Linux](#on-linux) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [Uninstall](#uninstall) · [FAQ](#faq)
 
 **Screenleap lets your AI agents finish jobs that need you, wherever you are.** Agents can do most of a job alone, but some steps need a person: a sign-in, a 2FA code, a CAPTCHA, or an OK before a payment. When your agent hits one, it hands you its browser. You do the step on your phone in seconds, and the agent finishes the job instead of sitting stuck until you happen to check. Its browser can stay headless the whole time, so no Chrome window pops up over your work or takes a screen another job needs.
 
@@ -12,7 +12,7 @@ See it at [screenleap.com/solutions/agents](https://www.screenleap.com/solutions
 
 **Watch it:** [at your desk](https://screenleap.github.io/screenleap-agent/desk.mp4), where the agent's browser opens in front of you, or [from your phone](https://screenleap.github.io/screenleap-agent/phone.mp4).
 
-**On the same computer: free, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. On a Mac or Windows, the [menu bar or taskbar icon](#see-what-waits-for-you-in-your-macs-menu-bar) also shows a count of the agents waiting for you, and one click opens one. On Linux, `screenleap list` shows what waits for you and `screenleap view` opens it in a tab, or `-notify` posts the link to your chat. The stream never leaves the machine.
+**On the same computer: free, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. On a Mac or Windows, the [menu bar or taskbar icon](#see-what-waits-for-you-in-your-menu-bar-or-taskbar) also shows a count of the agents waiting for you, and one click opens one. On Linux, `screenleap list` shows what waits for you and `screenleap view` opens it in a tab, or `-notify` posts the link to your chat. The stream never leaves the machine.
 
 **Away from your desk: [$15 a month](#price) for all your computers, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, with control on a Mac or Windows and watching on Linux.
 
@@ -21,6 +21,8 @@ See it at [screenleap.com/solutions/agents](https://www.screenleap.com/solutions
 Works with Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP). Viewing and control work in any browser, with nothing to install.
 
 ## Install
+
+Install it on the computer your agents run on, one of three ways: with npm, with Homebrew, or by [asking your agent](#let-your-agent-set-it-up). With npm:
 
 ```bash
 npx screenleap@latest setup
@@ -37,17 +39,28 @@ screenleap setup
 
 `screenleap setup` adds the skill, and the screenleap MCP tools, which hand your agent a screenshot with each click so a step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command.
 
+Then add what you want. Each is a single command, and you can add one later:
+
+- **Sign in, so you can reach your agents' browsers and questions when you're away.** Without it, everything works only on this computer. A free account watches browsers 40 minutes a day and gets 20 questions a month, and the [$15 plan](#price) lifts both limits and lets you take over a browser.
+  ```bash
+  screenleap login
+  ```
+- **Add a menu bar or taskbar icon for quick access to your agents' browsers and questions,** on a Mac or Windows. It needs no account. [What it shows](#see-what-waits-for-you-in-your-menu-bar-or-taskbar).
+  ```bash
+  screenleap menu install
+  ```
+- **Turn on remote access to see and control this computer and its agent sessions from anywhere.** It needs a sign-in. Agent sessions show only on the $15 plan, for agents that run in [herdr](#see-your-agent-sessions-with-herdr). [More about remote access](#open-the-whole-screen-from-anywhere).
+  ```bash
+  screenleap remote-access install
+  ```
+
 Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to, and prints a link that opens it in a tab you control. Open the link, and the command prints `done` when you press Done:
 
 ```bash
 screenleap share hn https://news.ycombinator.com -message "Look around, then press Done" -wait
 ```
 
-Close that Chrome with `screenleap close hn` when you're done. On a Mac or Windows, add the menu bar or taskbar icon, also with no account:
-
-```bash
-screenleap menu install
-```
+Close that Chrome with `screenleap close hn` when you're done.
 
 Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome or Chromium. Node 16 or later, only for the npm installer.
 
@@ -60,7 +73,8 @@ Set up Screenleap for Agents on this computer:
 
 1. Run `npx screenleap@latest setup` to install the screenleap command and its agent skill. If your shell can't find screenleap afterwards, use the command path setup printed. Setup adds the skill and the screenleap MCP tools for Claude Code, Codex, OpenClaw, Gemini CLI, Pi, and Cursor, and the tools show up in your next session. If you're another agent, add `--skill-dir <the folder you read skills from>`.
 2. On a Mac or Windows, run `screenleap menu install` to add the menu bar or taskbar icon. Skip this on Linux.
-3. If setup mentioned herdr, ask me whether I want to see and type into my agent sessions in a tab or on my phone. If I do, give me the steps at the link it printed. Don't install herdr yourself, since I start my agents inside it.
+3. Ask me whether I want to reach my agents' browsers and questions when I'm away from this computer. If I do, ask me to run `screenleap login` in a terminal myself, since it asks for my Screenleap password, and wait until I say I did.
+4. If setup mentioned herdr, ask me whether I want to see and type into my agent sessions in a tab or on my phone. If I do, give me the steps at the link it printed. Don't install herdr yourself, since I start my agents inside it.
 
 If your sandbox blocks a step, for example by blocking network access or writes outside this folder, ask me to let you run it outside the sandbox.
 
@@ -250,14 +264,14 @@ screenleap remote-access install
 On a Mac, a dialog says why it needs Screen Recording and Accessibility. Choose Continue, then turn on screenleap-service in each list System Settings shows.
 
 - **Use it from your phone** with the Mac's real mouse and keyboard, even when no agent asked, on a Mac or Windows. On Linux you can watch it.
-- **Nothing is sent until someone opens it.** The Mac shows a notification when a session starts. From the [menu bar icon](#see-what-waits-for-you-in-your-macs-menu-bar), you can end a session or take the screen off your list for an hour.
+- **Nothing is sent until someone opens it.** The Mac shows a notification when a session starts. From the [menu bar icon](#see-what-waits-for-you-in-your-menu-bar-or-taskbar), you can end a session or take the screen off your list for an hour.
 - **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name. An agent on the same Mac can't control its terminals and code editors unless you install with `-allow-apps all`.
 - **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and, on a Mac or Windows, acts on it with `screenleap move`, `click`, `type`, and `scroll`, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
   ```bash
   screenleap view mac-mini
   ```
 
-## See what waits for you in your Mac's menu bar
+## See what waits for you in your menu bar or taskbar
 
 ```bash
 screenleap menu install
@@ -297,7 +311,7 @@ herdr
 herdr adds these:
 
 - **`screenleap view <session>`** opens an agent session in a tab, with its browser beside it. It's free and needs no account.
-- **Your agent sessions on your phone.** With `screenleap remote-access` on the [$15 plan](#price), your Agents page on screenleap.com lists each session to read and type into, end-to-end encrypted. Pair your phone once from the menu bar, or with `screenleap remote-access pair` on Linux.
+- **Your agent sessions on your phone.** With `screenleap remote-access` on the [$15 plan](#price), your Agents page on screenleap.com lists each session to read and type into, end-to-end encrypted. Link your phone once from the menu bar, or with `screenleap remote-access pair` on Linux.
 - **An alert on your iPhone when an agent waits,** with `screenleap remote-access alert` run in the agent's pane.
 - **The menu bar icon switches herdr to an agent's pane** when you choose its browser or request.
 
@@ -313,7 +327,7 @@ Everything above works on Linux except these:
 - **The whole screen only shows.** People can watch a Linux screen through `remote-access` or `share screen`, but not click or type in it. So control in `share screen` and questions beside the screen (`-choice`, `-approve`, `-questions`) work only on a Mac or Windows, and `-allow-apps` only on a Mac. Ask with `screenleap ask -image` and a picture of the screen instead.
 - **The screen needs X11.** `share screen` and `remote-access` show the X11 display, so run them from your desktop session. A desktop running Wayland shows viewers a black or frozen screen, so log in to an X11 (Xorg) session to share it.
 - **Remote access needs systemd.** `remote-access install` adds a systemd user service, which stops when you log out. Run `loginctl enable-linger` to keep it running and start it when the computer starts.
-- **Pairing a phone with your agent sessions** uses `screenleap remote-access pair`, which you run yourself in a terminal, in place of the menu bar.
+- **Linking a phone to your agent sessions** uses `screenleap remote-access pair`, which you run yourself in a terminal, in place of the menu bar.
 - **Over SSH, a question doesn't open by itself.** With no desktop, `screenleap ask` prints its link and opens nothing. Sign in with `screenleap login` to answer it from your phone.
 - **Not as root.** Chrome won't start as root unless its sandbox is off. Run your agent as a normal user, or start Chrome yourself with `--no-sandbox` and attach with `screenleap open -cdp`.
 

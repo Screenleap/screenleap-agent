@@ -35,10 +35,10 @@ Put the computer's name first in each command for it, as above, since with no na
 `screenleap remote-access install` opens this computer to remote control by anyone signed in to the Screenleap account. Run it only when the user asks you directly.
 - When it says macOS hasn't allowed a permission, tell the user to choose Continue in Screenleap's dialog on this Mac's screen and turn on `screenleap-service` in each list System Settings shows. Then check that `screenleap status remote-access` shows no `missingPermissions`.
 - On a free account, it prints a `Free plan:` or `View only:` line. A free account controls one Mac or Windows computer, for 40 minutes a day, only watches its other computers, and lists no agent sessions. Tell the user the line, with the link it prints.
-- When it says this computer isn't on the account's Agents page because the account already has remote access on 10 computers, tell the user. They choose which computer to run `screenleap remote-access uninstall` on, never you.
+- When it says this computer isn't on the account's Computers page because the account already has remote access on 10 computers, tell the user. They choose which computer to run `screenleap remote-access uninstall` on, never you.
 - Add `-nopasswd` only when the user asks for it, since its link then controls the computer with no sign-in.
 - On a Mac, an agent controlling this computer can't click or type in its terminals and code editors. Add `-allow-apps all` only when the user asks for an agent here to reach them. Each install takes only the `-allow-apps` it's given, so before installing again, read `allowApps` and `allowEveryApp` in `screenleap status remote-access` and pass the same value, unless the user asked to change it.
-- `-unlock`, on Windows, lets control type the Windows password on the lock screen, and encrypts the screen for paired phones and browsers only. It asks for a PIN that only a person types, so when the user asks for it, tell them to run `screenleap remote-access install -unlock` themselves in a terminal at that computer. Never ask for the PIN, type it, or make one up for `-pin`.
+- `-unlock`, on Windows, lets control type the Windows password on the lock screen, and encrypts the screen for linked phones and browsers only. It asks for a PIN that only a person types, so when the user asks for it, tell them to run `screenleap remote-access install -unlock` themselves in a terminal at that computer. Never ask for the PIN, type it, or make one up for `-pin`.
 - The service installs new Screenleap releases on its own and restarts once nobody has the screen open. Add `-auto-update=false` only when the user asks. When the user asks why it didn't update, read `lastUpdateCheck` in `screenleap status remote-access`.
 - The service also lists each Chrome an agent started itself with a debugging port on the Agents page, as `cdp-<port>`. Add `-find-browsers=false` only when the user asks.
 - Send a computer's screen link from `screenleap list` only when the user asks for it, only to them, in a private chat.
@@ -56,9 +56,9 @@ herdr integration install codex
 ```
 Then they run `herdr` and start each agent in one of its panes. A running `remote-access` finds herdr once it starts, with no reinstall.
 
-## Pairing a phone or browser
+## Linking a phone or browser
 
-To pair a phone or browser with this computer's agent sessions, tell the user to run `screenleap remote-access pair` themselves in a terminal. It refuses when you run it, since its link opens those sessions. Run `pair -reset`, which unpairs every phone and browser, only when the user asks.
+To link a phone or browser to this computer's agent sessions, tell the user to choose Link a phone or browser in the Screenleap menu, or on Linux, to run `screenleap remote-access pair` themselves in a terminal. It refuses when you run it, since its link opens those sessions. Run `pair -reset`, which unlinks every phone and browser, only when the user asks. Call it linking when you talk to the user.
 
 ## The menu bar or taskbar icon
 
