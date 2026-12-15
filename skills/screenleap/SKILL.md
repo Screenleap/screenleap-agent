@@ -90,8 +90,8 @@ screenleap close -all                                                         # 
 - **Local, with no account or a free plan.** A person on this computer only. Nothing leaves the computer. A free account's `ask` still opens anywhere, 20 times a month, then locally with a `notice` saying so, so tell the user.
 - **Remote, with an account signed in on a paid plan.** A person anywhere, such as on a phone, through Screenleap's servers, and the share or ask shows under Needs you on the user's Agents page and phone. For remote control, the JSON has two links. `viewerUrlWithToken` opens with no Screenleap sign-in, and anyone who has it controls the signed-in browser until the share ends, so send it only in a chat no one but the person reads. `viewerUrl` needs them signed in to Screenleap as this same account, so it suits the user themselves, not a coworker with their own account, and is safe anywhere. Watch-only remote links need no sign-in, since the link holds only a 9-digit code.
 - **`-e2e`**, on a remote `share` or `ask`, encrypts it end to end with a key only the printed links carry, so Screenleap's servers can't read the page, the message, what the person types, or their answer. Add it when the user asks for it or the page shows private data. Send the whole printed link, since a link from the Agents page, the menu bar, or the iPhone app has no key and opens only to say so.
-- **`-allow-hosts`, only for someone else.** Leave it out whenever the link goes to the user, whether it opens here, posts with `-notify`, or goes through your own chat with them. They already own every account the browser is signed in to, and a list only hides pages the handoff needs, such as a sign-in that passes through another site.
-  - **Pass it** when the link goes to anyone else, such as a coworker or a customer, so they can't reach the browser's other accounts. List every site the step passes through, such as `github.com,accounts.google.com` for Sign in with Google.
+- **`-allow-hosts`, only when the user asks for it.** It suits a flow the user already tested with it, such as a company sending its customers a link to sign in to one well-known site. Never add it on your own, even for a link to someone else. Any page off the list blocks the person, such as a sign-in that passes through another site, so they can't finish the step.
+  - **When you pass it,** list every site the step passes through, such as `github.com,accounts.google.com` for Sign in with Google.
   - **While it runs,** the share stays on the newest tab on a listed site, and unless `-view-only`, the shared tab refuses to load any other site, yours included. Do other work in a new tab.
 
 **Opening the link here.** Your `share` with a `-message` or question, and your `ask`, open the link in this computer's browser on their own, unless you add `-notify` or the person already watches your browser, such as beside your session in `screenleap view <session>`, where the share then shows. The JSON then has `"opened":true`. A `share` without a message or question opens nothing, so give the user its link. When the user closed the tab of your share or ask, run `screenleap view -last` and give them the link it prints, since a `view` you run opens no tab. A `request-view` link never opens here on its own.
@@ -154,7 +154,7 @@ screenleap share -message "Is this the order to place?" -approve -wait -json  # 
 
 **Let a person watch the agent work.** Viewers only watch, until `stop`. Use `-optimize video` for pages with motion.
 ```bash
-screenleap share -view-only -allow-hosts example.com -json            # a remote link lets anyone who has it watch, with no sign-in
+screenleap share -view-only -json                                     # a remote link lets anyone who has it watch, with no sign-in
 screenleap stop                                                               # when done showing
 ```
 

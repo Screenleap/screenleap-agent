@@ -29,7 +29,7 @@ screenleap share -message "Sign in, then press Done" -wait -json   # waits; keep
 
 ## When the person only watches
 
-`screenleap list` and `screenleap view` find a Chrome an agent started with a debugging port on their own, as `cdp-<port>`, and its agent session's page shows it beside the session. Where `remote-access` runs, the account's Agents page lists it too. So `open -cdp` isn't needed for the person to watch. It is needed to hand the browser over with `share` and `wait`. Playwright's default pipe launch has no port, so launch it as above.
+`screenleap list` and `screenleap view` find a Chrome an agent started with a debugging port on their own, as `cdp-<port>`, and its agent session's page shows it beside the session. Where `remote-access` runs, the account's Agents page lists it too. `screenleap close cdp-<port>` takes it off every list and leaves it open. So `open -cdp` isn't needed for the person to watch. It is needed to hand the browser over with `share` and `wait`. Playwright's default pipe launch has no port, so launch it as above.
 
 ## Other ways to open a debugging port
 

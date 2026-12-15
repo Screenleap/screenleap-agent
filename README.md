@@ -86,7 +86,7 @@ Then tell me what each step printed. If you can't use the Screenleap skill yet, 
 1. **Install** as above.
 2. **Ask your agent to do something behind a sign-in**, such as "open my GitHub notifications and summarize them". When it reaches the sign-in page, it runs
    ```bash
-   screenleap share -allow-hosts github.com -message "Sign in to GitHub, then press Done" -wait
+   screenleap share -message "Sign in to GitHub, then press Done" -wait
    ```
    and waits for you. The agent's browser opens in a tab here. If you close it, on a Mac or Windows the agent's browser is under **Needs you** in the menu bar or taskbar icon. On Linux, `screenleap list` shows it, and `screenleap view <name>` opens it.
 3. **Take over.** You see the agent's browser and control it, as with Screen Sharing. Sign in, then press **Done**.
@@ -99,7 +99,7 @@ Each of these runs with no account. A share or an ask prints a link. Open it in 
 **Your agent needs you to sign in to LinkedIn.** This starts a headless Chrome on LinkedIn's sign-in page and hands it to you:
 
 ```bash
-screenleap share linkedin https://www.linkedin.com/login -allow-hosts linkedin.com -message "Sign in to LinkedIn, then press Done" -wait
+screenleap share linkedin https://www.linkedin.com/login -message "Sign in to LinkedIn, then press Done" -wait
 ```
 
 **Your script already runs its own Chrome.** Attach to it, then hand it over:
@@ -124,7 +124,7 @@ with sync_playwright() as p:
     page = p.chromium.connect_over_cdp(cdp).contexts[0].pages[0]
     page.goto("https://github.com/notifications")
     if "/login" in page.url:
-        subprocess.run(["screenleap", "share", "pw", "-allow-hosts", "github.com", "-message", "Sign in to GitHub, then press Done", "-wait"])  # prints the link, then done once you press Done
+        subprocess.run(["screenleap", "share", "pw", "-message", "Sign in to GitHub, then press Done", "-wait"])  # prints the link, then done once you press Done
         page.goto("https://github.com/notifications")
     print(page.title())
 ```
@@ -199,7 +199,7 @@ In a private Telegram chat, every link opens with no Screenleap sign-in, and a l
 **Hand over the browser.** Your agent hits GitHub's sign-in while you're out. It posts the link to your phone and waits up to an hour:
 
 ```bash
-screenleap share https://github.com/login -notify -wait -allow-hosts github.com -timeout 1h -message "Sign in to GitHub, then press Done"
+screenleap share https://github.com/login -notify -wait -timeout 1h -message "Sign in to GitHub, then press Done"
 ```
 
 Your phone gets:
@@ -240,7 +240,7 @@ A question stays open for a day, so you can answer it in the morning. If Claude 
 
 ```bash
 # A share prints two links
-screenleap share https://github.com/login -allow-hosts github.com -message "Sign in to GitHub, then press Done"
+screenleap share https://github.com/login -message "Sign in to GitHub, then press Done"
 screenleap wait
 # An ask prints one link, and the wait command for it with the ask's id
 screenleap ask -message "Which account should I use for GitHub?" -choice work,personal
@@ -388,7 +388,7 @@ lsof -nP -i -a -c screenleap
 
 ## How the link stays private
 
-- **Only the pages you name.** `-allow-hosts github.com` shares only GitHub pages. On any other page you see "This page isn't part of the share", and your clicks and typing are dropped. The shared tab can't open another site until the share ends.
+- **Only the pages you name, for links you send your customers.** Once you've tested a sign-in with it, `-allow-hosts github.com` shares only GitHub pages. On any other page you see "This page isn't part of the share", and your clicks and typing are dropped. The shared tab can't open another site until the share ends.
 - **On this computer,** the link carries a random secret and is served by the program itself on 127.0.0.1, so the screen and your typing never leave your machine.
 - **From anywhere,** a link to take over the browser opens only for you. Either you're signed in to your Screenleap account, or you use a one-person link whose key sits after the `#`. That part of a link never reaches a server, a log, or a chat app's link preview, and the page removes it from the address once read. The skill tells the agent to send that link only in a private chat with you, never in a channel or group.
 - **A question's link carries such a key too,** so anyone who has it can answer, and `-notify` posts it to your chat even when that's a channel. An ask's pictures pass through Screenleap's servers, which keep them only until the ask ends.
