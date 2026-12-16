@@ -26,7 +26,7 @@ Find the error's text below. Errors about messaging apps are in [messaging.md](m
 
 ## Starting the browser
 
-- **`could not find Chrome or Edge`.** Install Google Chrome, Chromium, or Microsoft Edge, or set `SL_CHROME` to its path.
+- **`could not find Chrome, Chromium, or Edge`.** Install Google Chrome, Chromium, or Microsoft Edge, or set `SL_CHROME` to its path.
 - **`chrome quit while starting. Another Chrome may be using the profile folder <folder>`.** A Chrome screenleap didn't start has the profile open. screenleap closes one an ended screenleap process left behind itself. Quit that Chrome, or use another name, which has its own profile.
 - **`chrome quit while starting ... Chrome said: <its last lines>`.** Read what Chrome said. `Running as root without --no-sandbox is not supported` means run the agent as a normal user. In a container where that isn't possible, start Chrome yourself with `--no-sandbox`, a `--remote-debugging-port`, and a `--user-data-dir`, then attach with `screenleap open -cdp`. `Missing X server or $DISPLAY` means the computer has no screen, so leave out `-headed`.
 - **`operation not permitted`, or `can't reach herdr, since something blocks this program`, or on Windows `since herdr runs as administrator, or the agent's sandbox blocks screenleap`.** Your sandbox blocks screenleap from its folder in `~/.config/screenleap` or herdr's socket. Run screenleap outside the sandbox, such as by asking for escalated permissions in Codex, or ask the user to allow it. On Windows, if it fails outside the sandbox too, herdr runs as administrator, so ask the user to quit it and start it from a terminal that doesn't.

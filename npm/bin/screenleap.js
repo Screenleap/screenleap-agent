@@ -56,11 +56,11 @@ const serviceProgramPath = () =>
   path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "service", `screenleap-service${exe}`);
 // The copy `screenleap menu install` runs the Mac's menu bar icon or Windows' or Linux's taskbar icon from, as
 // installMenuHere in menu_install_darwin.go, menu_windows.go, and menu_install_linux.go names it.
-const menuProgramPath = () =>
-  path.join(
-    process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"),
-    "screenleap", "menu", ...(process.platform === "darwin" ? ["Screenleap for Agents.app", "Contents", "MacOS"] : []), `screenleap-menu${exe}`,
-  );
+const menuFolder = () => path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "menu");
+const menuProgramPath = () => path.join(menuFolder(), `screenleap-menu${exe}`);
+// The app that releases up to 0.1.34 ran the Mac's icon from. macOS refuses a write inside it (EPERM), but lets
+// `screenleap menu install` delete it.
+const oldMacMenuApp = () => path.join(menuFolder(), "Screenleap for Agents.app");
 const linkDir = () => path.join(os.homedir(), ".local", "bin");
 // A second copy for Windows terminals already open, which don't see a PATH change, in the folder npm installs global
 // commands in, which Node's installer puts on the user's PATH. setupTerminalCopy in uninstall.go names it too.
@@ -340,6 +340,8 @@ function setup(argv) {
   if (fs.existsSync(menuProgramPath())) {
     replaceFile(bin, menuProgramPath(), 0o755, isWindows ? makeWindowless : undefined);
     console.log(`  menu     ${menuProgramPath()}, which takes the update when it next starts, or now with: screenleap menu install`);
+  } else if (fs.existsSync(oldMacMenuApp())) {
+    console.log("  menu     replace the older menu bar icon with: screenleap menu install");
   }
 
   const link = linkCommand();
