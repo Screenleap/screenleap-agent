@@ -4,7 +4,9 @@
 
 [Install](#install) · [Agent setup](#let-your-agent-set-it-up) · [Try it](#try-it-on-your-computer) · [On your phone](#get-the-link-on-your-phone) · [Whole screen](#open-the-whole-screen-from-anywhere) · [Menu bar or taskbar](#see-what-waits-for-you-in-your-menu-bar-or-taskbar) · [herdr](#see-your-agent-sessions-with-herdr) · [Linux](#on-linux) · [How it works](#how-it-works) · [Price](#price) · [Why not Tailscale?](#why-not-tailscale-or-chrome-remote-desktop) · [Privacy](#how-the-link-stays-private) · [Uninstall](#uninstall) · [FAQ](#faq)
 
-**Screenleap lets your AI agents finish jobs that need you, wherever you are.** Agents can do most of a job alone, but some steps need a person: a sign-in, a 2FA code, a CAPTCHA, or an OK before a payment. When your agent hits one, it hands you its browser. You do the step on your phone in seconds, and the agent finishes the job instead of sitting stuck until you happen to check. Its browser can stay headless the whole time, so no Chrome window pops up over your work or takes a screen another job needs.
+**Screenleap lets your AI agents finish jobs that need you, wherever you are.** Agents can do most of a job alone, but some steps need a person, such as a sign-in, a 2FA code, a CAPTCHA, or an OK before a payment. When your agent reaches one, it hands you its browser. You do the step on your phone in seconds, and the agent finishes the job instead of sitting stuck until you happen to check.
+
+The agent's browser can stay headless the whole time, so no Chrome window pops up over your work or takes up a screen another job needs.
 
 See it at [screenleap.com/solutions/agents](https://www.screenleap.com/solutions/agents).
 
@@ -12,23 +14,23 @@ See it at [screenleap.com/solutions/agents](https://www.screenleap.com/solutions
 
 **Watch it:** [at your desk](https://screenleap.github.io/screenleap-agent/desk.mp4), where the agent's browser opens in front of you, or [from your phone](https://screenleap.github.io/screenleap-agent/phone.mp4).
 
-**On the same computer: free, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. The [menu bar or taskbar icon](#see-what-waits-for-you-in-your-menu-bar-or-taskbar) also shows a count of the agents waiting for you, and one click opens one. The stream never leaves the machine.
+**It's free on the same computer, with no account.** When your agent gets stuck, its browser opens in a tab in front of you. The [menu bar or taskbar icon](#see-what-waits-for-you-in-your-menu-bar-or-taskbar) also shows how many agents are waiting for you, and you can open any of them from it. The stream never leaves the machine.
 
-**Away from your desk: [$15 a month](#price) for all your computers, cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams. It opens on your phone with no app and shows just that one tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan opens the machine's whole screen from anywhere, and you control it as if you were there.
+**When you're away from your desk, it's [$15 a month](#price) for all your computers, and you can cancel any time.** The agent posts a link to your Slack, Telegram, Discord, or Teams, and it opens on your phone with no app and shows only the agent's tab. Add `-e2e` and it's [end-to-end encrypted](#faq). The same plan lets you see and control the machine's whole screen from anywhere, as if you were there.
 
-**When the agent only needs a decision,** such as which account to use or whether to send a draft, it asks, and you answer at your desk or on your phone.
+**When the agent only needs a decision,** such as which account to use or whether to send a draft, it sends you the question, and you answer at your desk or on your phone.
 
-Works with Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor, or anything that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP). Viewing and control work in any browser, with nothing to install.
+It works with Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor, and anything else that drives Chrome (Playwright, Puppeteer, Chrome DevTools MCP). You can watch and control the agent's browser from any browser, with nothing to install.
 
 ## Install
 
-Install it on the computer your agents run on, one of three ways: with npm, with Homebrew, or by [asking your agent](#let-your-agent-set-it-up). With npm:
+Install it on the computer your agents run on. Use npm or Homebrew, or [ask your agent](#let-your-agent-set-it-up) to do it. With npm:
 
 ```bash
 npx screenleap@latest setup
 ```
 
-This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap`, or to `~/.local/bin` on Windows, which it adds to your PATH, and the skill to `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
+This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. The program goes in `~/.local/share/screenleap`, or on Windows in `~/.local/bin`, which setup adds to your PATH. The skill goes in `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
 If your terminal can't find `screenleap` afterwards, follow the steps setup printed to add it to your PATH.
 
@@ -39,7 +41,7 @@ brew install screenleap/tap/screenleap
 screenleap setup
 ```
 
-`screenleap setup` adds the skill, and the screenleap MCP tools, which hand your agent a screenshot with each click so a step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command. If Homebrew says your Command Line Tools are too outdated, update them in Software Update first, or install with npm.
+`screenleap setup` adds the skill and the screenleap MCP tools. The tools give your agent a screenshot with each click, so each step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command. If Homebrew says your Command Line Tools are too outdated, update them in Software Update first, or install with npm.
 
 Then add what you want. Each is a single command, and you can add one later:
 
@@ -56,7 +58,7 @@ Then add what you want. Each is a single command, and you can add one later:
   screenleap remote-access install
   ```
 
-Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to, and opens it in a tab you control. The command prints `done` when you press Done:
+To try it, run this. It starts a headless Chrome on Hacker News and opens a tab where you control it, with nothing to sign in to. When you press Done, the command prints `done`:
 
 ```bash
 npx screenleap@latest share hn https://news.ycombinator.com -message "Look around, then press Done" -wait
@@ -64,7 +66,7 @@ npx screenleap@latest share hn https://news.ycombinator.com -message "Look aroun
 
 Close that Chrome with `npx screenleap@latest close hn` when you're done.
 
-Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome, Chromium, or Edge. Node 16 or later, only for the npm installer.
+Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome, Chromium, or Edge. The npm installer also needs Node 16 or later.
 
 ## Let your agent set it up
 
@@ -92,11 +94,11 @@ Then tell me what each step printed. If you can't use the Screenleap skill yet, 
    ```
    and waits for you. The agent's browser opens in a tab here. If you close it, the agent's browser is under **Needs you** in the menu bar or taskbar icon. With no icon, `screenleap list` shows it, and `screenleap view <name>` opens it.
 3. **Take over.** You see the agent's browser and control it. Sign in, then press **Done**.
-4. **The agent finishes the job** as soon as you press Done, or as soon as the page shows you're signed in when the agent waits for that page with `-until-url`. If you can't, or it should do something else, say so in the reply box, and the agent gets your words.
+4. **The agent finishes the job** as soon as you press Done. If the agent waits for a page with `-until-url`, it continues as soon as you reach that page. If you can't do the step, or the agent should do something else, say so in the reply box, and the agent gets your words.
 
 ## Try it on your computer
 
-Each of these runs with no account. A share or an ask opens its page in a tab here and prints its link. With `-wait` the command waits, then prints what you did, as your agent would see it. You don't have to sign in to anything. Look around, type if you like, then press **Done** or send a reply. For a question, pick an answer and press **Answer**.
+Each of these runs with no account. A share or an ask opens its page in a tab here and prints its link. With `-wait` the command waits, then prints what you did, as your agent would see it. You don't have to sign in to anything, so look around, type if you like, then press **Done** or send a reply. For a question, pick an answer and press **Answer**.
 
 **Your agent needs you to sign in to LinkedIn.** This starts a headless Chrome on LinkedIn's sign-in page and hands it to you:
 
@@ -113,7 +115,7 @@ screenleap open mine -cdp http://127.0.0.1:9222
 screenleap share mine -message "Sign in to LinkedIn, then press Done" -wait
 ```
 
-On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. When you're done, `screenleap close mine` lets go of that Chrome and leaves it open, and `kill %1` closes it. In Git Bash on Windows, `kill %1` leaves that Chrome running, so end it in Task Manager.
+On Linux, run `google-chrome` in place of the Chrome path, here and below. On Windows, run these in Git Bash, with `"/c/Program Files/Google/Chrome/Application/chrome.exe"` as the path. When you're done, `screenleap close mine` disconnects from that Chrome and leaves it open, and `kill %1` closes it. In Git Bash on Windows, `kill %1` leaves that Chrome running, so end it in Task Manager.
 
 **Your Playwright script hits a sign-in.** It drives the Chrome that `screenleap open` starts, and hands it to you only on the sign-in page:
 
@@ -144,7 +146,7 @@ screenleap ask -message "Which account should I use for GitHub?" -choice work,pe
 screenleap ask -message "Merge this pull request?" -image pr.png -approve -wait
 ```
 
-**Your agent has several questions.** Give them in the shape of Claude Code's AskUserQuestion, and you answer them all on one page:
+**Your agent has several questions.** Give them in the format of Claude Code's AskUserQuestion, and you answer them all on one page:
 
 ```bash
 cat > questions.json <<'EOF'
@@ -158,7 +160,7 @@ EOF
 screenleap ask -message "Setting up Stripe for the new app" -questions questions.json -wait
 ```
 
-**Your agent needs to see what you see.** You open its link on any computer, pick a tab, window, or screen to show it, and it saves a picture. This one needs a [paid plan](https://www.screenleap.com/upgrade/AGENTS):
+**Your agent needs to see what you see.** You open its link on any computer and pick a tab, window, or screen to show. The agent then saves a picture of it. This one needs a [paid plan](https://www.screenleap.com/upgrade/AGENTS):
 
 ```bash
 screenleap request-view -message "Show me the tab with the error"
@@ -172,13 +174,13 @@ screenleap list
 screenleap view my-feature   # an agent session with its browser beside it, or a browser alone
 ```
 
-Each agent's Chrome closes on its own once every agent that used it has ended. `screenleap close -all` ends every one on this computer.
+Each agent's Chrome closes on its own once every agent that used it has ended. `screenleap close -all` closes all of them on this computer.
 
 ## Get the link on your phone
 
 Your agent runs on a Mac mini or a server and gets stuck while you're away. Your phone gets a notification with the link, you tap it, and the agent gets your Done or answer.
 
-- **Sign in, and links open anywhere,** your phone on cellular included. A share's link needs the [$15 plan](#price). A free account gets 20 asks a month that open anywhere.
+- **Sign in, and links open anywhere,** including on your phone over cellular. A share's link needs the [$15 plan](#price). A free account gets 20 asks a month that open anywhere.
 - **`-notify`** posts the link to your Slack, Telegram, Discord, or Teams chat, and **`-wait`** waits until you finish.
 
 **Set it up once** on the machine your agent runs on:
@@ -189,7 +191,7 @@ Your agent runs on a Mac mini or a server and gets stuck while you're away. Your
    ```
 2. Make a webhook for a chat only you read:
    - **Slack.** At [api.slack.com/apps](https://api.slack.com/apps), create an app from scratch in your workspace, turn on **Incoming Webhooks**, and add a webhook for a private channel only you're in. Then set that channel to notify you of every message, since the post mentions no one.
-   - **Telegram, whose links open in one tap with no sign-in on your phone.** Message [@BotFather](https://t.me/BotFather), send `/newbot`, and copy the token. Send your new bot any message, then open `https://api.telegram.org/bot<token>/getUpdates` and copy `chat.id`. Your webhook is `https://api.telegram.org/bot<token>/sendMessage?chat_id=<chat id>`.
+   - **Telegram.** Its links open in one tap, with no sign-in on your phone. Message [@BotFather](https://t.me/BotFather), send `/newbot`, and copy the token. Send your new bot any message, then open `https://api.telegram.org/bot<token>/getUpdates` and copy `chat.id`. Your webhook is `https://api.telegram.org/bot<token>/sendMessage?chat_id=<chat id>`.
    - **Discord or Teams.** See [where to get a webhook](skills/screenleap/messaging.md#where-to-get-a-webhook).
 3. Save it where your agent's shell picks it up, such as your `~/.zshrc` or `~/.bashrc`. Anyone with that address can post to your chat, so keep it like a password:
    ```bash
@@ -200,7 +202,7 @@ Your agent runs on a Mac mini or a server and gets stuck while you're away. Your
    setx SL_NOTIFY "https://hooks.slack.com/services/..."
    ```
 
-In a private Telegram chat, every link opens with no Screenleap sign-in, and a link to the browser ends in `#t=…`. In Slack, a question's link does too, and to take over the browser you sign in to Screenleap on your phone.
+In a private Telegram chat, every link opens with no Screenleap sign-in, and a link to the browser ends in `#t=…`. In Slack, a question's link also opens with no sign-in, but to take over the browser you sign in to Screenleap on your phone.
 
 **Hand over the browser.** Your agent hits GitHub's sign-in while you're out. It posts the link to your phone and waits up to an hour:
 
@@ -257,7 +259,7 @@ A share's first link opens only when you're signed in to Screenleap, so it's the
 
 Everything waiting for you also shows under Needs you on screenleap.com/agents, oldest first.
 
-A link that opens anywhere keeps working while the agent's machine sleeps or drops offline for up to a day. If it can't, a new link replaces it, `-notify` posts it again, and the agent keeps waiting. While someone watches a share, the machine and its display stay awake.
+A link that opens anywhere keeps working while the agent's machine sleeps or goes offline for up to a day. If it can't, a new link replaces it, `-notify` posts it again, and the agent keeps waiting. While someone watches a share, the machine and its display stay awake.
 
 ## Open the whole screen from anywhere
 
@@ -277,9 +279,9 @@ With no terminal, such as on a family member's computer, download Screenleap Rem
 
 - **Use it from your phone** with the computer's real mouse and keyboard, even when no agent asked.
 - **Nothing is sent until someone opens it,** and the computer shows when someone does. From the [menu bar or taskbar icon](#see-what-waits-for-you-in-your-menu-bar-or-taskbar), you can end a session or take the screen off your list for an hour.
-- **Unlock a locked Windows PC from your phone** after running `screenleap remote-access install -unlock` at the PC. It asks for a PIN, which you type on each phone or browser to link it. Only linked ones can then control the PC. After a restart, someone still has to sign in at the PC.
-- **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key, and run `screenleap remote-access install -nopasswd` again to replace a link that got out, which turns the old one off. `-allow-apps` limits control to the apps you name. An agent on the same computer can't control its terminals and code editors unless you install with `-allow-apps all`.
-- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens it by name, then sees it with `screenleap screenshot` and acts on it with `screenleap move`, `click`, `type`, and `scroll`, after `screenleap view -control`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees, on the computer the agent runs on:
+- **Unlock a locked Windows PC from your phone** after running `screenleap remote-access install -unlock` at the PC. It asks for a PIN, which you type on each phone or browser to link it. After that, only linked phones and browsers can control the PC. After a restart, someone still has to sign in at the PC.
+- **The screen's link asks for your Screenleap sign-in.** With `-nopasswd`, it controls the whole machine with no sign-in until the service restarts, so treat it like an SSH key. If someone else gets that link, run `screenleap remote-access install -nopasswd` again, which makes a new link and turns the old one off. `-allow-apps` limits control to the apps you name. An agent on the same computer can't control the computer's terminals and code editors unless you install with `-allow-apps all`.
+- **Your agents can use it too, when you ask them to.** An agent on another computer signed in to the same account opens this one by name and sees it with `screenleap screenshot`. To act on it, the agent runs `screenleap view -control`, then `screenleap move`, `click`, `type`, and `scroll`. It never takes the screen from someone who has it open. Opening it also prints a link that shows you what the agent sees. Open that link on the computer the agent runs on:
   ```bash
   screenleap view mac-mini
   ```
@@ -298,7 +300,7 @@ This puts Screenleap's mark in the menu bar on a Mac, or in the taskbar on Windo
 - **This computer:** while `screenleap remote-access` runs, whether someone has this computer's screen open. **Disconnect** ends their session, and **Pause for 1 hour** takes the screen off your list until the hour ends or you press **Resume**.
 - **Other computers:** your other computers that run `screenleap remote-access`.
 
-Each choice opens in the same tab, unless you're still using that tab for a handoff or question. If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing a browser opens its agent session with the browser beside it. It needs no account to list what waits on this computer. Sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it.
+Each choice opens in the same tab, unless you're still using that tab for a handoff or question. If your agents run in [herdr](#see-your-agent-sessions-with-herdr), choosing a browser opens its agent session with the browser beside it. You don't need an account to see what waits on this computer, but you will need to sign in with `screenleap login`, before or after the install, to add the rest of your list on screenleap.com, such as your other computers. **Quit** hides the mark until your next login, and `screenleap menu uninstall` removes it.
 
 ## See your agent sessions with herdr
 
@@ -328,7 +330,7 @@ herdr integration install codex
 herdr
 ```
 
-herdr adds these:
+With herdr, you also get:
 
 - **`screenleap view <session>`** opens an agent session in a tab, with its browser beside it. It's free and needs no account.
 - **Your agent sessions on your phone.** With `screenleap remote-access` on the [$15 plan](#price), your Agents page on screenleap.com lists each session to read and type into, end-to-end encrypted. Link your phone once from the menu bar or taskbar icon.
@@ -339,7 +341,7 @@ A session's page loads older lines when you scroll to the top. Claude Code's ful
 
 ## On Linux
 
-Everything above works on Linux except these:
+Everything above works on Linux, with these differences:
 
 - **The taskbar icon needs an extension on GNOME,** AppIndicator, which Ubuntu includes. Elsewhere, `screenleap menu install` says how to add it.
 - **A Wayland desktop asks once before it shares the screen,** so run `share screen` or `remote-access install` at the computer first. On GNOME, turn on Allow Remote Interaction, then choose Share. On KDE, choose Approve. On other Wayland desktops, log in to an X11 (Xorg) session if the screen shows black or can't be controlled.
@@ -353,14 +355,14 @@ Everything above works on Linux except these:
 
 Screenleap does four things they can't:
 
-- **It works with headless browsers.** They show only what's on a screen, and a headless browser has none. Running it in a window puts Chrome in your way, or takes a screen another job needs, such as a Mac mini recording video.
-- **It hands over one tab, not the whole computer.** They give whoever you let in your whole desktop. A Screenleap handoff shows only the agent's tab and the sites you allow, and its link stops working once you're done. When you do want the whole screen, [`remote-access`](#open-the-whole-screen-from-anywhere) does that too, behind your Screenleap sign-in.
+- **It works with headless browsers.** They show only what's on a screen, and a headless browser has none. Running Chrome in a window instead puts it in your way, or takes up a screen another job needs, such as a Mac mini recording video.
+- **It hands over only the agent's tab.** With them, whoever you let in gets your whole desktop. A Screenleap handoff shows that one tab and the sites you allow, and its link stops working once you're done. When you do want the whole screen, [`remote-access`](#open-the-whole-screen-from-anywhere) does that too, behind your Screenleap sign-in.
 - **It tells you when your agent is stuck, and tells your agent when you're done.** Without that, a stuck headless job waits until you happen to check, and a long crawl may have to run again from the start. The link opens the right tab, and your Done or reply goes straight back to the agent.
 - **It works on any phone, with nothing to install on it.** Any browser opens the link, with no VPN, app, or Google account, so you can also forward it to whoever has the 2FA device. You see only the agent's tab, sized to your screen, while they shrink your whole monitor onto the phone.
 
-Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) also hand a browser to a person, but only their own. Screenleap hands over the Chrome your agent already runs on your machine, with your sign-ins, for any agent that drives Chrome.
+Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) also hand a browser to a person, but only their own. Screenleap works with any agent that drives Chrome, and because it hands over the Chrome your agent already runs on your machine, it has your sign-ins.
 
-**Not a fit yet** if you need Firefox or Safari.
+**Screenleap can't hand over Firefox or Safari yet,** so it's not a fit if your agent uses one of them.
 
 ## Price
 
@@ -377,18 +379,18 @@ Claude in Chrome and the cloud browsers (Browserbase, Browser Use, Cloudflare) a
 | Done, or a reply in your own words, for the agent | ✓ | ✓ |
 | Questions and approvals (`screenleap ask`) | ✓ | ✓ |
 
-Links on this computer never touch Screenleap's servers. A link that opens anywhere goes through them, and that relay is what the plan pays for.
+Links on this computer are free because they never touch Screenleap's servers. A link that opens anywhere has to go through them, and that relay is what the plan pays for.
 
 **[Get the $15 plan](https://www.screenleap.com/upgrade/AGENTS)**, then run `screenleap login` on each computer your agents run on. Cancel any time on your [Subscription page](https://www.screenleap.com/subscription/cancel).
 
 ## How it works
 
-The `screenleap` program attaches to the agent's Chrome over the Chrome DevTools Protocol (CDP), the way Playwright and Puppeteer control Chrome. It streams the tab with Chrome's own screencast and sends your taps and keys back as input events. Like any CDP tool, it has full control of that Chrome, the same access your agent already has. So it works with anything that drives Chrome, and it streams a headless browser the same as one with a window. Chrome sends the pictures itself, so there's no virtual display like Xvfb, and sharing a browser needs no Screen Recording permission. The agent waits on `screenleap wait` until you press Done or reply.
+The `screenleap` program attaches to the agent's Chrome over the Chrome DevTools Protocol (CDP), the way Playwright and Puppeteer control Chrome. It streams the tab with Chrome's own screencast and sends your taps and keys back as input events. Like any CDP tool, it has full control of that Chrome, the same access your agent already has. It works with anything that drives Chrome, and it streams a headless browser the same as one with a window. Because Chrome sends the pictures itself, there's no virtual display like Xvfb, and you don't need to give Screen Recording permission to share a browser. The agent waits on `screenleap wait` until you press Done or reply.
 
 ## What's open and what's closed
 
 - **Open source (Apache-2.0):** the agent skill ([`skills/screenleap`](skills/screenleap)) and the npm installer ([`npm`](npm)), in this repo, so you can read what your agent is told to do and when.
-- **Closed, signed program:** the `screenleap` program that shares the browser. It uses Screenleap's screen-sharing engine and sign-in code, built over 15 years. On a Mac it's signed with Screenleap's Developer ID, so when you share the whole screen, macOS asks for Screen Recording on behalf of Screenleap, Inc. The Windows program is signed too.
+- **Closed, signed program:** the `screenleap` program that shares the browser. It's closed because it uses Screenleap's screen-sharing engine and sign-in code, built over 15 years. On a Mac it's signed with Screenleap's Developer ID, so when you share the whole screen, macOS asks for Screen Recording on behalf of Screenleap, Inc. The Windows program is signed too.
 - **Paid service:** the relay that makes a link work from anywhere.
 
 The installer bundles the program in a package for each platform, with no download after install. To check the signature on a Mac:
@@ -405,13 +407,13 @@ lsof -nP -i -a -c screenleap
 
 ## How the link stays private
 
-- **Only the pages you name, for links you send your customers.** Once you've tested a sign-in with it, `-allow-hosts github.com` shares only GitHub pages. On any other page you see "This page isn't part of the share", and your clicks and typing are dropped. The shared tab can't open another site until the share ends.
+- **You can share only the pages you name,** such as in a link you send a customer. `-allow-hosts github.com` shares only GitHub pages. On any other page you see "This page isn't part of the share", and your clicks and typing are dropped. The shared tab can't open another site until the share ends, so test a sign-in with it before you send the link.
 - **On this computer,** the link carries a random secret and is served by the program itself on 127.0.0.1, so the screen and your typing never leave your machine.
 - **From anywhere,** a link to take over the browser opens only for you. Either you're signed in to your Screenleap account, or you use a one-person link whose key sits after the `#`. That part of a link never reaches a server, a log, or a chat app's link preview, and the page removes it from the address once read. The skill tells the agent to send that link only in a private chat with you, never in a channel or group.
 - **A question's link carries such a key too,** so anyone who has it can answer, and `-notify` posts it to your chat even when that's a channel. An ask's pictures pass through Screenleap's servers, which keep them only until the ask ends.
 - **Links expire.** A handoff's link stops working when you press Done, answer, reply, or press Stop viewing, or at its time limit (an hour by default). A share you only watch ends a minute after you leave. A share you control also ends when the agent that started it stops. An ask ends once you answer or after a day.
 - **The agent is told to stay out of the browser.** While you have control, the skill tells the agent not to act in the browser or read what you type, and never to put a password or code in its message.
-- **Codes stay in the page.** Every box for the agent turns away a code, and the skill tells the agent never to type one from a reply, so you enter codes in the real page, where you see the site's address.
+- **Codes stay in the page.** Every box for the agent refuses a code, and the skill tells the agent never to type one from a reply, so you enter codes in the real page, where you see the site's address.
 
 ## Uninstall
 
@@ -419,7 +421,7 @@ lsof -nP -i -a -c screenleap
 screenleap uninstall
 ```
 
-This stops every Screenleap process and removes remote access, the menu bar or taskbar icon, the agent skill and MCP tools, the saved sign-in, your agent browsers' profiles with the sites they're signed in to, and the `screenleap` command when npm or `screenleap.pkg` installed it. It asks first. `-dry-run` lists what it would remove, and `-yes` skips the question. `npx screenleap@latest uninstall` is not the same: it removes only the command, the skill, and the MCP tools that setup installed, and leaves remote access running.
+This asks first, then stops every Screenleap process. It removes remote access, the menu bar or taskbar icon, the agent skill and MCP tools, and the saved sign-in. It also removes your agent browsers' profiles, with the sites they're signed in to, and the `screenleap` command when npm or `screenleap.pkg` installed it. `-dry-run` lists what it would remove, and `-yes` skips the question. `npx screenleap@latest uninstall` does less. It removes only the command, the skill, and the MCP tools that setup installed, and leaves remote access running.
 
 - **Homebrew:** run `brew uninstall screenleap` afterwards. Homebrew's copy stays until you do.
 - **The Screenleap Remote app on a Mac:** run its own copy, then drag the app to the Trash:
@@ -433,7 +435,7 @@ This stops every Screenleap process and removes remote access, the menu bar or t
 
 **Can the agent see the password I type?** The agent drives that Chrome, so in principle it can read the page. The skill tells it to stay out of the browser while you have control, but nothing stops it. Use it with agents you'd already trust with that account.
 
-**Is the relay end-to-end encrypted?** With `-e2e`, yes. Add it to a share or ask that opens anywhere, and its key sits after the `#` in the link, which browsers never send to a server. Screenleap's servers then pass on the page's pictures, the agent's message, and your clicks, typing, and answers without being able to read them. You still trust the viewer page Screenleap serves, as with any encryption in a browser. It's off by default because your Agents page on screenleap.com and the menu bar or taskbar icon on your other computers never get the key, so open only the links the command prints. Without `-e2e`, a link that opens anywhere sends the screen and your clicks and keys over TLS through Screenleap's servers, which hold frames at most an hour to relay them and never save them. The link on the computer itself never leaves it.
+**Is the relay end-to-end encrypted?** With `-e2e`, yes. Add it to a share or ask that opens anywhere, and its key sits after the `#` in the link, which browsers never send to a server. Screenleap's servers then pass on the page's pictures, the agent's message, and your clicks, typing, and answers without being able to read them. You still trust the viewer page Screenleap serves, as with any encryption in a browser. It's off by default because your Agents page on screenleap.com and the menu bar or taskbar icon on your other computers never get the key, so they can't show an encrypted share. Open the link the command prints instead. Without `-e2e`, a link that opens anywhere sends the screen and your clicks and keys over TLS through Screenleap's servers, which hold frames at most an hour to relay them and never save them. Links on this computer send nothing through those servers.
 
 **Does it work with Chrome in a normal window?** Yes. `screenleap open -headed` starts one, and `screenleap open -cdp` joins any Chrome started with `--remote-debugging-port`.
 
