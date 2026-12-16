@@ -193,7 +193,7 @@ while url=$(screenleap status my-feature | python3 -I -c 'import json,sys; print
 ```
 
 **Share this computer's whole screen.** It shows everything on that display, and the person controls this Mac's real mouse and keyboard, and every app on it. So start one only when the user asks for it, and only when the task needs something outside the browser, such as a macOS dialog.
-- Add `-allow-apps` with the bundle ids of the apps the task needs, such as `com.apple.UserNotificationCenter` for a macOS alert, so the person's clicks and keys reach nothing else.
+- Add `-allow-apps` with the bundle ids of the apps the task needs, such as `com.apple.UserNotificationCenter` for a macOS alert, or on Windows their program file names, such as `chrome.exe`, so the person's clicks and keys reach nothing else.
 - It shares through Screenleap and needs the account. It takes no `-notify`, so send the link yourself.
 - It works like a remote browser share: it returns with the link, and `status`, `wait`, `screenshot`, and `stop` work on it with no name while your browser shares nothing. It runs apart from your browser, under a name of its own, so both can run. For a second screen share, give it a name, as in `screenleap share screen desktop`, and put that name after `wait` and `stop`.
 - Running it again prints the running share's link. It replaces the share instead when `-message`, `-view-only`, or `-allow-apps` differs, or when the running share or the new one asks a question.

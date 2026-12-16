@@ -54,13 +54,18 @@ const programPath = () => (isWindows ? path.join(linkDir(), "screenleap.exe") : 
 // The copy `screenleap remote-access install` runs the service from, as service.go's serviceProgramPath names it.
 const serviceProgramPath = () =>
   path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "screenleap", "service", `screenleap-service${exe}`);
-// The copy `screenleap menu install` runs the Mac menu bar icon from, as menu.go's installMenuApp names it.
+// The copy `screenleap menu install` runs the Mac's menu bar icon or Windows' or Linux's taskbar icon from, as
+// installMenuHere in menu_install_darwin.go, menu_windows.go, and menu_install_linux.go names it.
 const menuProgramPath = () =>
   path.join(
     process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"),
-    "screenleap", "menu", "Screenleap for Agents.app", "Contents", "MacOS", "screenleap-menu",
+    "screenleap", "menu", ...(process.platform === "darwin" ? ["Screenleap for Agents.app", "Contents", "MacOS"] : []), `screenleap-menu${exe}`,
   );
 const linkDir = () => path.join(os.homedir(), ".local", "bin");
+// A second copy for Windows terminals already open, which don't see a PATH change, in the folder npm installs global
+// commands in, which Node's installer puts on the user's PATH. setupTerminalCopy in uninstall.go names it too.
+const terminalCopyPath = () =>
+  path.join(process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"), "npm", "screenleap.exe");
 
 function packagedBinary() {
   const key = `${process.platform}-${process.arch}`;
@@ -154,21 +159,29 @@ function isOurLink(file) {
 
 // Puts a `screenleap` command on PATH that points at the program: in ~/.local/bin, or else in the first folder on
 // PATH this user can write to, such as /opt/homebrew/bin. Never replaces a screenleap that isn't ours. On Windows the
-// program is already in ~/.local/bin, which goes on the user's PATH instead.
+// program is already in ~/.local/bin, which goes on the user's PATH instead, with a copy for terminals already open.
 function linkCommand() {
   if (isWindows) {
     const dir = linkDir();
-    if (onPath(dir)) return { dir, onPath: true, made: [] };
+    if (onPath(dir)) {
+      if (fs.existsSync(terminalCopyPath())) placeTerminalCopy();
+      return { dir, onPath: true, made: [] };
+    }
+    let addedToPath = false;
     try {
       changeUserPath(dir, "add");
-      return { dir, onPath: false, made: [], addedToPath: true };
+      addedToPath = true;
     } catch (e) {
       console.error(`screenleap: ${e.message}`);
-      return { dir, onPath: false, made: [] };
     }
+    const copyDir = path.dirname(terminalCopyPath());
+    if (onPath(copyDir) && placeTerminalCopy()) return { dir: copyDir, onPath: true, made: [copyDir] };
+    return { dir, onPath: false, made: [], addedToPath };
   }
   const candidates = [linkDir()];
   for (const dir of ["/opt/homebrew/bin", "/usr/local/bin"]) if (onPath(dir)) candidates.push(dir);
+  const besideNpx = npxFolders().filter((dir) => !candidates.includes(dir));
+  candidates.push(...besideNpx);
   const made = [];
   for (const dir of candidates) {
     const file = path.join(dir, "screenleap");
@@ -185,7 +198,7 @@ function linkCommand() {
       if (exists) fs.unlinkSync(file);
       fs.symlinkSync(programPath(), file);
       made.push(dir);
-      if (onPath(dir)) return { dir, onPath: true, made };
+      if (onPath(dir)) return { dir, onPath: true, made, besideNpx: besideNpx.includes(dir) };
     } catch (e) {
       // Not writable: try the next folder.
     }
@@ -193,8 +206,30 @@ function linkCommand() {
   return { dir: made[0], onPath: false, made };
 }
 
-// Adds dir to, or removes it from, the user's PATH as Windows keeps it, leaving other entries' %VARIABLES% as they are,
-// and tells open programs, so terminals started from now on find it.
+// Puts the copy at terminalCopyPath and reports whether it did. Never replaces a screenleap.exe that isn't ours, or takes
+// the place of the screenleap.cmd that npm install -g puts there.
+function placeTerminalCopy() {
+  const file = terminalCopyPath();
+  if (fs.existsSync(path.join(path.dirname(file), "screenleap.cmd"))) return false;
+  if (fs.existsSync(file) && !isOurProgram(file)) return false;
+  try {
+    replaceFile(programPath(), file, 0o755);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+const isOurProgram = (file) => /^build version:/.test(spawnSync(file, ["version"], { encoding: "utf8" }).stdout || "");
+
+// The folders on PATH that hold npx, such as nvm's, outside the node_modules folders npx adds to its own PATH.
+const npxFolders = () =>
+  (process.env.PATH || "")
+    .split(path.delimiter)
+    .filter((dir) => path.isAbsolute(dir) && !dir.split(path.sep).includes("node_modules") && fs.existsSync(path.join(dir, "npx")));
+
+// Adds dir to the front of, or removes it from, the user's PATH as Windows keeps it, leaving other entries' %VARIABLES%
+// as they are, and tells open programs, so terminals started from now on find it, ahead of the copy at terminalCopyPath.
 function changeUserPath(dir, change) {
   const script = `
 $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
@@ -204,8 +239,9 @@ $entries = @($raw -split ';' | Where-Object { $_ -ne '' })
 function Test-Ours($entry) { [Environment]::ExpandEnvironmentVariables($entry).TrimEnd('\\') -eq $dir.TrimEnd('\\') }
 $ours = @($entries | Where-Object { Test-Ours $_ })
 if ($env:SCREENLEAP_PATH_CHANGE -eq 'add') {
-  if ($ours.Count -gt 0) { exit 0 }
-  $entries += $dir
+  if ($entries.Count -gt 0 -and (Test-Ours $entries[0])) { exit 0 }
+  $first = if ($ours.Count -gt 0) { $ours[0] } else { $dir }
+  $entries = @($first) + @($entries | Where-Object { -not (Test-Ours $_) })
 } else {
   if ($ours.Count -eq 0) { exit 0 }
   $entries = @($entries | Where-Object { -not (Test-Ours $_) })
@@ -225,6 +261,10 @@ try {
     throw new Error(`could not ${change === "add" ? "add" : "remove"} ${dir} ${change === "add" ? "to" : "from"} your PATH: ${(run.stderr || run.error || "").toString().trim()}`);
   }
 }
+
+// The shell command that puts dir on PATH for new terminals and this one.
+const addToPathLine = (dir) =>
+  `echo 'export PATH="${dir}:$PATH"' >> ~/.${path.basename(process.env.SHELL || "zsh")}rc && export PATH="${dir}:$PATH"`;
 
 function skillTargets(args) {
   if (args.dir) return [path.resolve(args.dir)];
@@ -298,12 +338,12 @@ function setup(argv) {
     console.log(`  service  ${serviceProgramPath()}, which takes the update when it next starts, or now with: screenleap remote-access install`);
   }
   if (fs.existsSync(menuProgramPath())) {
-    replaceFile(bin, menuProgramPath(), 0o755);
+    replaceFile(bin, menuProgramPath(), 0o755, isWindows ? makeWindowless : undefined);
     console.log(`  menu     ${menuProgramPath()}, which takes the update when it next starts, or now with: screenleap menu install`);
   }
 
   const link = linkCommand();
-  if (link.made.length) console.log(`  command  ${path.join(link.dir, "screenleap")}`);
+  if (link.made.length) console.log(`  command  ${path.join(link.dir, `screenleap${exe}`)}`);
 
   let skillCount = 0;
   if (!args.noSkill) {
@@ -319,7 +359,9 @@ function setup(argv) {
   }
   console.log(`  version  ${version.stdout.trim()}`);
   if (!args.noSkill && !args.dir) {
-    const mcp = spawnSync(programPath(), ["setup", "-mcp-only", "add"], { encoding: "utf8" });
+    // Agents keep the path of the first screenleap on PATH, which would be the one in npx's cache, which npm may clear.
+    const env = { ...process.env, PATH: `${linkDir()}${path.delimiter}${process.env.PATH || ""}` };
+    const mcp = spawnSync(programPath(), ["setup", "-mcp-only", "add"], { encoding: "utf8", env });
     for (const line of `${mcp.stdout || ""}${mcp.stderr || ""}`.trim().split("\n").filter(Boolean)) console.log(`  mcp      ${line}`);
   }
   console.log("");
@@ -338,18 +380,17 @@ function setup(argv) {
     );
   } else if (!link.onPath) {
     const target = link.dir || path.dirname(programPath());
-    console.log(
-      `${target} isn't on your PATH yet. Add it so you and your agents can run screenleap:\n` +
-        `  echo 'export PATH="${target}:$PATH"' >> ~/.${path.basename(process.env.SHELL || "zsh")}rc\n`
-    );
+    console.log(`${target} isn't on your PATH yet. Add it so you and your agents can run screenleap:\n  ${addToPathLine(target)}\n`);
+  } else if (link.besideNpx && link.made.includes(linkDir())) {
+    console.log(`To keep the screenleap command when you change Node versions, run:\n  ${addToPathLine(linkDir())}\n`);
   }
   console.log(
     "Done. Your agent can now hand you its browser on this computer.\n" +
       "To open it from your phone or anywhere else, sign in once:\n" +
       "  screenleap login"
   );
-  const herdrFound = (process.env.PATH || "").split(path.delimiter).some((dir) => dir && fs.existsSync(path.join(dir, "herdr")));
-  if (!isWindows && !herdrFound) console.log(`\n${HERDR_HINT}`);
+  const herdrFound = (process.env.PATH || "").split(path.delimiter).some((dir) => dir && fs.existsSync(path.join(dir, `herdr${exe}`)));
+  if (!herdrFound) console.log(`\n${HERDR_HINT}`);
   return 0;
 }
 
@@ -368,12 +409,17 @@ function uninstall(argv) {
     for (const line of (mcp.stdout || "").trim().split("\n").filter(Boolean)) removed.push(line.replace(/^Removed /, ""));
     if (mcp.status !== 0) console.error(`screenleap: ${(mcp.stderr || mcp.error || "").toString().trim()}`);
   }
-  for (const dir of isWindows ? [] : [linkDir(), "/opt/homebrew/bin", "/usr/local/bin"]) {
+  for (const dir of isWindows ? [] : [linkDir(), "/opt/homebrew/bin", "/usr/local/bin", ...npxFolders()]) {
     const file = path.join(dir, "screenleap");
     if (isOurLink(file)) {
       fs.unlinkSync(file);
       removed.push(file);
     }
+  }
+  if (isWindows && fs.existsSync(terminalCopyPath()) && isOurProgram(terminalCopyPath())) {
+    fs.renameSync(terminalCopyPath(), `${terminalCopyPath()}.old-${process.pid}`);
+    removeOldCopies(terminalCopyPath());
+    removed.push(terminalCopyPath());
   }
   if (fs.existsSync(programPath())) {
     if (isWindows) {
