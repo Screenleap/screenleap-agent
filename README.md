@@ -30,6 +30,8 @@ npx screenleap@latest setup
 
 This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. It writes the program to `~/.local/share/screenleap`, or to `~/.local/bin` on Windows, which it adds to your PATH, and the skill to `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
+If your terminal can't find `screenleap` afterwards, follow the steps setup printed to add it to your PATH.
+
 Or on a Mac or Linux with Homebrew:
 
 ```bash
@@ -57,10 +59,10 @@ Then add what you want. Each is a single command, and you can add one later:
 Try it. This starts Hacker News in a headless Chrome, with nothing to sign in to, and opens it in a tab you control. The command prints `done` when you press Done:
 
 ```bash
-screenleap share hn https://news.ycombinator.com -message "Look around, then press Done" -wait
+npx screenleap@latest share hn https://news.ycombinator.com -message "Look around, then press Done" -wait
 ```
 
-Close that Chrome with `screenleap close hn` when you're done.
+Close that Chrome with `npx screenleap@latest close hn` when you're done.
 
 Requirements: macOS, Linux, or Windows 10 or 11, on x64 or arm64, with Chrome, Chromium, or Edge. Node 16 or later, only for the npm installer.
 

@@ -1,6 +1,6 @@
 {
   "name": "screenleap",
-  "version": "0.1.35",
+  "version": "0.1.36",
   "description": "When your AI agent hits a sign-in or 2FA code, it sends you a link to take over its browser.",
   "keywords": ["ai-agent", "claude-code", "codex", "openclaw", "browser", "captcha", "2fa", "mfa", "login", "human-in-the-loop", "human-takeover", "handoff", "mobile", "screen-sharing", "remote-control", "playwright", "puppeteer", "mcp"],
   "homepage": "https://www.screenleap.com/solutions/agents",
@@ -23,11 +23,11 @@
     "node": ">=16"
   },
   "optionalDependencies": {
-    "@screenleap/darwin-arm64": "0.1.35",
-    "@screenleap/darwin-x64": "0.1.35",
-    "@screenleap/linux-x64": "0.1.35",
-    "@screenleap/linux-arm64": "0.1.35",
-    "@screenleap/win32-x64": "0.1.35",
-    "@screenleap/win32-arm64": "0.1.35"
+    "@screenleap/darwin-arm64": "0.1.36",
+    "@screenleap/darwin-x64": "0.1.36",
+    "@screenleap/linux-x64": "0.1.36",
+    "@screenleap/linux-arm64": "0.1.36",
+    "@screenleap/win32-x64": "0.1.36",
+    "@screenleap/win32-arm64": "0.1.36"
   }
 }

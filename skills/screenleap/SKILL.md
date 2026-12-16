@@ -21,7 +21,8 @@ ls "${XDG_CONFIG_HOME:-$HOME/.config}"/screenleap/login-*.json 2>/dev/null && ec
 test -n "$SL_EMAIL" && test -n "$SL_PASSWD" && echo "account in the environment"
 test -n "$SL_NOTIFY" && echo "messaging set"
 ```
-- **No CLI.** Stop and ask the user to install it with `npx screenleap@latest setup`, or with Homebrew, `brew install screenleap/tap/screenleap` and then `screenleap setup`. On a Mac without npm or Homebrew, they can download the installer from https://screenleap.com/download/cli/mac instead. It also needs Google Chrome, Chromium, or Microsoft Edge.
+- **`screenleap` not found.** Run `~/.local/bin/screenleap version`, since setup puts the command there even when that folder isn't on your PATH. If it works, use `~/.local/bin/screenleap` wherever these files say `screenleap`.
+- **No CLI there either.** Stop and ask the user to install it with `npx screenleap@latest setup`, or with Homebrew, `brew install screenleap/tap/screenleap` and then `screenleap setup`. On a Mac without npm or Homebrew, they can download the installer from https://screenleap.com/download/cli/mac instead. It also needs Google Chrome, Chromium, or Microsoft Edge.
 - **No account.** A person at this computer needs none, since without one the link opens on this computer. `request-view` is the exception, which always needs an account on a paid plan.
 - **A person elsewhere** needs a Screenleap account on a paid plan, whose links open anywhere, such as Screenleap for Agents at $15 a month for all their computers (https://www.screenleap.com/upgrade/AGENTS), which has no daily limit.
 - **Signing in.** Ask the user to run `screenleap login` once in their own terminal. It saves a sign-in token, never the password, and a running browser uses it from its next share on. A service with no terminal can set `SL_EMAIL` and `SL_PASSWD` in its environment instead, read when `open`, `view`, and `share screen` start, and when `share` starts a browser.
