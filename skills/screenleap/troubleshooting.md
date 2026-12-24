@@ -119,7 +119,8 @@ Find the error's text below. Errors about messaging apps are in [messaging.md](m
 - **`"<choice>" isn't one of the choices`**, **`answer every question`**, or **`"<question>" isn't one of the questions`**. `answer` takes only the ask's own choices and questions, with each question's full text as its key.
 - **`Screenleap refused the remote ask, since it needs a paid plan`**, while an ask waits. The account is neither free nor paid, such as a disabled one. A new ask opens only on this computer, so tell the user a remote ask needs another account if they're away.
 - **`the -image <file> is an animated WebP`**, on `ask -image`. Save the frame you want the person to see as a PNG or JPEG, and give that.
-- **`give Screenleap the ask's images`**, on `ask -image`. Screenleap's servers didn't take an image, so the ask didn't start. Ask again once. If it fails again, tell the user, since an approval without its image asks them to approve what they can't see.
+- **`give Screenleap the ask's images`**, on `ask -image`. Screenleap's servers didn't take an image, so the ask didn't start. Ask again once. If it fails again, tell the user, since an approval without its image asks them to approve what they can't see. **`give Screenleap the ask's docs`**, on `ask -doc`, is the same for a doc.
+- **`the -doc <file> isn't Markdown or other plain text in UTF-8`**, **`is over 1 MB`**, or **`is an image`**. Save the doc as text, such as a Word file or PDF as Markdown, split a long one, and give an image with `-image`.
 
 ## Another computer and remote access
 

@@ -30,7 +30,7 @@ Install it on the computer your agents run on. Use npm or Homebrew, or [ask your
 npx screenleap@latest setup
 ```
 
-This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. The program goes in `~/.local/share/screenleap`, or on Windows in `~/.local/bin`, which setup adds to your PATH. The skill goes in `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
+This installs the `screenleap` command on macOS, Linux, or Windows. It also adds the Screenleap skill to each agent it finds on this computer (Claude Code, Codex, OpenClaw, Gemini CLI, Pi, Cursor), so they know when to ask you for help and how. A second skill, `screenleap-integration`, tells them how to add Screenleap to your website when you ask. The program goes in `~/.local/share/screenleap`, or on Windows in `~/.local/bin`, which setup adds to your PATH. The skills go in `~/.claude/skills`, `~/.codex/skills`, `~/.openclaw/skills`, `~/.gemini/skills`, `~/.pi/agent/skills`, or `~/.cursor/skills`, for each that exists. For another agent, add `--skill-dir` with the folder it reads skills from. Run it again to update, or run `npx screenleap@latest uninstall` to remove it.
 
 If your terminal can't find `screenleap` afterwards, follow the steps setup printed to add it to your PATH.
 
@@ -41,7 +41,7 @@ brew install screenleap/tap/screenleap
 screenleap setup
 ```
 
-`screenleap setup` adds the skill and the screenleap MCP tools. The tools give your agent a screenshot with each click, so each step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command. If Homebrew says your Command Line Tools are too outdated, update them in Software Update first, or install with npm.
+`screenleap setup` adds the skills and the screenleap MCP tools. The tools give your agent a screenshot with each click, so each step on a screen takes one turn. `brew upgrade` installs each new release, and `brew uninstall screenleap` removes the command. If Homebrew says your Command Line Tools are too outdated, update them in Software Update first, or install with npm.
 
 Then add what you want. Each is a single command, and you can add one later:
 
@@ -389,7 +389,7 @@ The `screenleap` program attaches to the agent's Chrome over the Chrome DevTools
 
 ## What's open and what's closed
 
-- **Open source (Apache-2.0):** the agent skill ([`skills/screenleap`](skills/screenleap)) and the npm installer ([`npm`](npm)), in this repo, so you can read what your agent is told to do and when.
+- **Open source (Apache-2.0):** the agent skills ([`skills`](skills)) and the npm installer ([`npm`](npm)), in this repo, so you can read what your agent is told to do and when.
 - **Closed, signed program:** the `screenleap` program that shares the browser. It's closed because it uses Screenleap's screen-sharing engine and sign-in code, built over 15 years. On a Mac it's signed with Screenleap's Developer ID, so when you share the whole screen, macOS asks for Screen Recording on behalf of Screenleap, Inc. The Windows program is signed too.
 - **Paid service:** the relay that makes a link work from anywhere.
 
@@ -421,7 +421,7 @@ lsof -nP -i -a -c screenleap
 screenleap uninstall
 ```
 
-This asks first, then stops every Screenleap process. It removes remote access, the menu bar or taskbar icon, the agent skill and MCP tools, and the saved sign-in. It also removes your agent browsers' profiles, with the sites they're signed in to, and the `screenleap` command when npm or `screenleap.pkg` installed it. `-dry-run` lists what it would remove, and `-yes` skips the question. `npx screenleap@latest uninstall` does less. It removes only the command, the skill, and the MCP tools that setup installed, and leaves remote access running.
+This asks first, then stops every Screenleap process. It removes remote access, the menu bar or taskbar icon, the agent skills and MCP tools, and the saved sign-in. It also removes your agent browsers' profiles, with the sites they're signed in to, and the `screenleap` command when npm or `screenleap.pkg` installed it. `-dry-run` lists what it would remove, and `-yes` skips the question. `npx screenleap@latest uninstall` does less. It removes only the command, the skills, and the MCP tools that setup installed, and leaves remote access running.
 
 - **Homebrew:** run `brew uninstall screenleap` afterwards. Homebrew's copy stays until you do.
 - **The Screenleap Remote app on a Mac:** run its own copy, then drag the app to the Trash:
